@@ -1,0 +1,36 @@
+{
+  "history": [
+    {
+      "id": 8,
+      "rentalId": 31,
+      "oldEndDate": "2026-12-22",
+      "newEndDate": "2026-12-25",
+      "addedDays": 3,
+      "fee": 750000,
+      "createdAt": "2026-12-21"
+    }
+  ],
+  "rental": {
+    "id": 31,
+    "device": {
+      "id": 3,
+      "name": "Fujifilm X-T5",
+      "category": "CAMERA",
+      "dailyRate": 250000,
+      "deposit": 800000
+    },
+    "customerName": "UI verification",
+    "startDate": "2026-12-21",
+    "endDate": "2026-12-25",
+    "rentalFee": 500000,
+    "deposit": 800000,
+    "status": "RETURNED",
+    "extensionCount": 1,
+    "extensionFee": 750000,
+    "lateFee": 0,
+    "damageFee": 50000,
+    "refundAmount": 750000,
+    "extraCharge": 0,
+    "returnedDate": "2026-12-21"
+  }
+}

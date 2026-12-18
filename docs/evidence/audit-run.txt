@@ -1,0 +1,1 @@
+ALL 21 ADDITIONAL HTTP CHECKS PASSED on MySQL 8.0.45; 4 concurrent races and rollback checks passed.

@@ -1,0 +1,599 @@
+{
+  "databaseVersion": "8.0.45",
+  "checks": 21,
+  "records": [
+    {
+      "name": "verify isolated DB identity",
+      "method": "GET",
+      "path": "/devices",
+      "body": null,
+      "status": 200,
+      "response": {
+        "devices": [
+          {
+            "id": 1,
+            "name": "Canon EOS R6",
+            "category": "CAMERA",
+            "dailyRate": 300000,
+            "deposit": 1000000
+          },
+          {
+            "id": 2,
+            "name": "Sony A7 IV",
+            "category": "CAMERA",
+            "dailyRate": 350000,
+            "deposit": 1200000
+          },
+          {
+            "id": 3,
+            "name": "Fujifilm X-T5",
+            "category": "CAMERA",
+            "dailyRate": 250000,
+            "deposit": 800000
+          },
+          {
+            "id": 4,
+            "name": "Canon RF 24-70mm",
+            "category": "LENS",
+            "dailyRate": 150000,
+            "deposit": 600000
+          },
+          {
+            "id": 5,
+            "name": "Sony FE 85mm",
+            "category": "LENS",
+            "dailyRate": 120000,
+            "deposit": 500000
+          },
+          {
+            "id": 6,
+            "name": "Sigma 35mm Art",
+            "category": "LENS",
+            "dailyRate": 100000,
+            "deposit": 400000
+          },
+          {
+            "id": 8,
+            "name": "Extension 1",
+            "category": "CAMERA",
+            "dailyRate": 101,
+            "deposit": 1000
+          },
+          {
+            "id": 9,
+            "name": "Extension 2",
+            "category": "CAMERA",
+            "dailyRate": 101,
+            "deposit": 1000
+          },
+          {
+            "id": 10,
+            "name": "Extension 5",
+            "category": "CAMERA",
+            "dailyRate": 101,
+            "deposit": 1000
+          },
+          {
+            "id": 11,
+            "name": "Extension 7",
+            "category": "CAMERA",
+            "dailyRate": 101,
+            "deposit": 1000
+          },
+          {
+            "id": 12,
+            "name": "Return boundary",
+            "category": "CAMERA",
+            "dailyRate": 101,
+            "deposit": 1000
+          },
+          {
+            "id": 13,
+            "name": "Return boundary",
+            "category": "CAMERA",
+            "dailyRate": 300000,
+            "deposit": 2000000
+          },
+          {
+            "id": 14,
+            "name": "Return boundary",
+            "category": "CAMERA",
+            "dailyRate": 100000,
+            "deposit": 120000
+          },
+          {
+            "id": 15,
+            "name": "Return boundary",
+            "category": "CAMERA",
+            "dailyRate": 101,
+            "deposit": 1000
+          },
+          {
+            "id": 16,
+            "name": "Expired reservation",
+            "category": "CAMERA",
+            "dailyRate": 101,
+            "deposit": 1000
+          },
+          {
+            "id": 17,
+            "name": "Concurrent audit 67bac3da35aa4240a98d3d8ef0a434ce",
+            "category": "LENS",
+            "dailyRate": 123457,
+            "deposit": 900001
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "simultaneous same-device creation 2",
+      "method": "POST",
+      "path": "/rentals",
+      "body": {
+        "deviceId": 17,
+        "customerName": "Concurrency test",
+        "startDate": "2026-12-21",
+        "endDate": "2026-12-21"
+      },
+      "status": 201,
+      "response": {
+        "rental": {
+          "id": 31,
+          "device": {
+            "id": 17,
+            "name": "Concurrent audit 67bac3da35aa4240a98d3d8ef0a434ce",
+            "category": "LENS",
+            "dailyRate": 123457,
+            "deposit": 900001
+          },
+          "customerName": "Concurrency test",
+          "startDate": "2026-12-21",
+          "endDate": "2026-12-21",
+          "rentalFee": 123457,
+          "deposit": 900001,
+          "status": "RESERVED",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "simultaneous same-device creation 1",
+      "method": "POST",
+      "path": "/rentals",
+      "body": {
+        "deviceId": 17,
+        "customerName": "Concurrency test",
+        "startDate": "2026-12-21",
+        "endDate": "2026-12-21"
+      },
+      "status": 409,
+      "response": {
+        "error": "Device is already rented in this period"
+      },
+      "passed": true
+    },
+    {
+      "name": "simultaneous pickup 1",
+      "method": "POST",
+      "path": "/rentals/31/pickup",
+      "body": {},
+      "status": 200,
+      "response": {
+        "rental": {
+          "id": 31,
+          "device": {
+            "id": 17,
+            "name": "Concurrent audit 67bac3da35aa4240a98d3d8ef0a434ce",
+            "category": "LENS",
+            "dailyRate": 123457,
+            "deposit": 900001
+          },
+          "customerName": "Concurrency test",
+          "startDate": "2026-12-21",
+          "endDate": "2026-12-21",
+          "rentalFee": 123457,
+          "deposit": 900001,
+          "status": "PICKED_UP",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "simultaneous pickup 2",
+      "method": "POST",
+      "path": "/rentals/31/pickup",
+      "body": {},
+      "status": 409,
+      "response": {
+        "error": "Only RESERVED rentals can be picked up"
+      },
+      "passed": true
+    },
+    {
+      "name": "simultaneous extension 2",
+      "method": "POST",
+      "path": "/rentals/31/extend",
+      "body": {
+        "newEndDate": "2026-12-22"
+      },
+      "status": 200,
+      "response": {
+        "fee": 123457,
+        "history": [
+          {
+            "id": 8,
+            "rentalId": 31,
+            "oldEndDate": "2026-12-21",
+            "newEndDate": "2026-12-22",
+            "addedDays": 1,
+            "fee": 123457,
+            "createdAt": "2026-12-21"
+          }
+        ],
+        "rental": {
+          "id": 31,
+          "device": {
+            "id": 17,
+            "name": "Concurrent audit 67bac3da35aa4240a98d3d8ef0a434ce",
+            "category": "LENS",
+            "dailyRate": 123457,
+            "deposit": 900001
+          },
+          "customerName": "Concurrency test",
+          "startDate": "2026-12-21",
+          "endDate": "2026-12-22",
+          "rentalFee": 123457,
+          "deposit": 900001,
+          "status": "PICKED_UP",
+          "extensionCount": 1,
+          "extensionFee": 123457,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "simultaneous extension 1",
+      "method": "POST",
+      "path": "/rentals/31/extend",
+      "body": {
+        "newEndDate": "2026-12-22"
+      },
+      "status": 400,
+      "response": {
+        "error": "An extension must add 1 to 7 days"
+      },
+      "passed": true
+    },
+    {
+      "name": "history coherent after race",
+      "method": "GET",
+      "path": "/rentals/31",
+      "body": null,
+      "status": 200,
+      "response": {
+        "history": [
+          {
+            "id": 8,
+            "rentalId": 31,
+            "oldEndDate": "2026-12-21",
+            "newEndDate": "2026-12-22",
+            "addedDays": 1,
+            "fee": 123457,
+            "createdAt": "2026-12-21"
+          }
+        ],
+        "rental": {
+          "id": 31,
+          "device": {
+            "id": 17,
+            "name": "Concurrent audit 67bac3da35aa4240a98d3d8ef0a434ce",
+            "category": "LENS",
+            "dailyRate": 123457,
+            "deposit": 900001
+          },
+          "customerName": "Concurrency test",
+          "startDate": "2026-12-21",
+          "endDate": "2026-12-22",
+          "rentalFee": 123457,
+          "deposit": 900001,
+          "status": "PICKED_UP",
+          "extensionCount": 1,
+          "extensionFee": 123457,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "second extension succeeds",
+      "method": "POST",
+      "path": "/rentals/31/extend",
+      "body": {
+        "newEndDate": "2026-12-23"
+      },
+      "status": 200,
+      "response": {
+        "fee": 123457,
+        "history": [
+          {
+            "id": 8,
+            "rentalId": 31,
+            "oldEndDate": "2026-12-21",
+            "newEndDate": "2026-12-22",
+            "addedDays": 1,
+            "fee": 123457,
+            "createdAt": "2026-12-21"
+          },
+          {
+            "id": 9,
+            "rentalId": 31,
+            "oldEndDate": "2026-12-22",
+            "newEndDate": "2026-12-23",
+            "addedDays": 1,
+            "fee": 123457,
+            "createdAt": "2026-12-21"
+          }
+        ],
+        "rental": {
+          "id": 31,
+          "device": {
+            "id": 17,
+            "name": "Concurrent audit 67bac3da35aa4240a98d3d8ef0a434ce",
+            "category": "LENS",
+            "dailyRate": 123457,
+            "deposit": 900001
+          },
+          "customerName": "Concurrency test",
+          "startDate": "2026-12-21",
+          "endDate": "2026-12-23",
+          "rentalFee": 123457,
+          "deposit": 900001,
+          "status": "PICKED_UP",
+          "extensionCount": 2,
+          "extensionFee": 246914,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "third extension rejected after race",
+      "method": "POST",
+      "path": "/rentals/31/extend",
+      "body": {
+        "newEndDate": "2026-12-24"
+      },
+      "status": 409,
+      "response": {
+        "error": "Maximum extension limit (2) reached"
+      },
+      "passed": true
+    },
+    {
+      "name": "simultaneous return 2",
+      "method": "POST",
+      "path": "/rentals/31/return",
+      "body": {
+        "damageFee": 1000000
+      },
+      "status": 200,
+      "response": {
+        "rental": {
+          "id": 31,
+          "device": {
+            "id": 17,
+            "name": "Concurrent audit 67bac3da35aa4240a98d3d8ef0a434ce",
+            "category": "LENS",
+            "dailyRate": 123457,
+            "deposit": 900001
+          },
+          "customerName": "Concurrency test",
+          "startDate": "2026-12-21",
+          "endDate": "2026-12-23",
+          "rentalFee": 123457,
+          "deposit": 900001,
+          "status": "RETURNED",
+          "extensionCount": 2,
+          "extensionFee": 246914,
+          "lateFee": 0,
+          "damageFee": 1000000,
+          "refundAmount": 0,
+          "extraCharge": 99999,
+          "returnedDate": "2026-12-21"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "simultaneous return 1",
+      "method": "POST",
+      "path": "/rentals/31/return",
+      "body": {
+        "damageFee": 1000000
+      },
+      "status": 409,
+      "response": {
+        "error": "Only PICKED_UP rentals can be returned"
+      },
+      "passed": true
+    },
+    {
+      "name": "settlement coherent after race",
+      "method": "GET",
+      "path": "/rentals/31",
+      "body": null,
+      "status": 200,
+      "response": {
+        "history": [
+          {
+            "id": 8,
+            "rentalId": 31,
+            "oldEndDate": "2026-12-21",
+            "newEndDate": "2026-12-22",
+            "addedDays": 1,
+            "fee": 123457,
+            "createdAt": "2026-12-21"
+          },
+          {
+            "id": 9,
+            "rentalId": 31,
+            "oldEndDate": "2026-12-22",
+            "newEndDate": "2026-12-23",
+            "addedDays": 1,
+            "fee": 123457,
+            "createdAt": "2026-12-21"
+          }
+        ],
+        "rental": {
+          "id": 31,
+          "device": {
+            "id": 17,
+            "name": "Concurrent audit 67bac3da35aa4240a98d3d8ef0a434ce",
+            "category": "LENS",
+            "dailyRate": 123457,
+            "deposit": 900001
+          },
+          "customerName": "Concurrency test",
+          "startDate": "2026-12-21",
+          "endDate": "2026-12-23",
+          "rentalFee": 123457,
+          "deposit": 900001,
+          "status": "RETURNED",
+          "extensionCount": 2,
+          "extensionFee": 246914,
+          "lateFee": 0,
+          "damageFee": 1000000,
+          "refundAmount": 0,
+          "extraCharge": 99999,
+          "returnedDate": "2026-12-21"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "pickup cancelled/returned 12",
+      "method": "POST",
+      "path": "/rentals/12/pickup",
+      "body": null,
+      "status": 409,
+      "response": {
+        "error": "Only RESERVED rentals can be picked up"
+      },
+      "passed": true
+    },
+    {
+      "name": "return cancelled/returned 12",
+      "method": "POST",
+      "path": "/rentals/12/return",
+      "body": {},
+      "status": 409,
+      "response": {
+        "error": "Only PICKED_UP rentals can be returned"
+      },
+      "passed": true
+    },
+    {
+      "name": "pickup cancelled/returned 13",
+      "method": "POST",
+      "path": "/rentals/13/pickup",
+      "body": null,
+      "status": 409,
+      "response": {
+        "error": "Only RESERVED rentals can be picked up"
+      },
+      "passed": true
+    },
+    {
+      "name": "return cancelled/returned 13",
+      "method": "POST",
+      "path": "/rentals/13/return",
+      "body": {},
+      "status": 409,
+      "response": {
+        "error": "Only PICKED_UP rentals can be returned"
+      },
+      "passed": true
+    },
+    {
+      "name": "invalid numeric path",
+      "method": "POST",
+      "path": "/rentals/not-a-number/pickup",
+      "body": null,
+      "status": 400,
+      "response": {
+        "error": "Invalid request parameter"
+      },
+      "passed": true
+    },
+    {
+      "name": "extension numeric date",
+      "method": "POST",
+      "path": "/rentals/4/extend",
+      "body": {
+        "newEndDate": 20261226
+      },
+      "status": 400,
+      "response": {
+        "error": "newEndDate must be a valid YYYY-MM-DD date"
+      },
+      "passed": true
+    },
+    {
+      "name": "return invalid non-object",
+      "method": "POST",
+      "path": "/rentals/7/return",
+      "body": [],
+      "status": 400,
+      "response": {
+        "error": "Expected a JSON object"
+      },
+      "passed": true
+    },
+    {
+      "name": "report independently matches stored settlement",
+      "method": "GET",
+      "path": "/reports/returns?from=2026-12-21&to=2026-12-21",
+      "body": null,
+      "status": 200,
+      "response": {
+        "to": "2026-12-21",
+        "from": "2026-12-21",
+        "lateCount": 5,
+        "latePercentage": 63,
+        "revenue": 8090624,
+        "returnedCount": 8
+      },
+      "passed": true
+    }
+  ],
+  "concurrentRaces": 4,
+  "failedExtensionLeftNoChanges": true
+}

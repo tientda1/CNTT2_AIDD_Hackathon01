@@ -1,0 +1,71 @@
+PASS today unchanged -> 200
+PASS inclusive end date -> 200
+PASS combined filters -> 200
+PASS lens filter -> 200
+PASS invalid filter date=2026-13-01 -> 400
+PASS invalid filter date=2026-02-30 -> 400
+PASS invalid filter date=2026-2-01 -> 400
+PASS invalid filter category=OTHER -> 400
+PASS invalid filter status=OTHER -> 400
+PASS baseline report -> 200
+PASS report inclusive single day -> 200
+PASS report empty -> 200
+PASS invalid report  -> 400
+PASS invalid report ?from=2026-12-01 -> 400
+PASS invalid report ?from=2026-02-30&to=2026-12-21 -> 400
+PASS invalid report ?from=2026-12-22&to=2026-12-21 -> 400
+PASS pickup before period -> 409
+PASS pickup active -> 409
+PASS pickup missing -> 404
+PASS pickup success -> 200
+PASS pickup repeat -> 409
+PASS invalid extension 2026-13-01 -> 400
+PASS invalid extension 2026-02-30 -> 400
+PASS invalid extension 2026-12-23 -> 400
+PASS invalid extension 2026-12-22 -> 400
+PASS invalid extension 2026-12-31 -> 400
+PASS invalid extension None -> 400
+PASS extend 3 days full price -> 200
+PASS extend 4 days tiered -> 200
+PASS third extension rejected -> 409
+PASS seed count two rejected -> 409
+PASS extend invalid state or overdue 10 -> 409
+PASS extend invalid state or overdue 11 -> 409
+PASS extend invalid state or overdue 12 -> 409
+PASS extend invalid state or overdue 13 -> 409
+PASS extend missing -> 404
+PASS conflict exactly last added day -> 409
+PASS conflict next day -> 409
+PASS cancelled rental does not block -> 200
+PASS other reservation blocks -> 409
+PASS history detail -> 200
+PASS invalid damage -1 -> 400
+PASS invalid damage 1.5 -> 400
+PASS invalid damage 100 -> 400
+PASS invalid damage abc -> 400
+PASS invalid damage None -> 400
+PASS invalid damage True -> 400
+PASS invalid damage 2147483648 -> 400
+PASS return wrong state -> 409
+PASS return missing -> 404
+PASS early return no rental refund -> 200
+PASS returned pickup rejected -> 409
+PASS returned extension rejected -> 409
+PASS returned return rejected -> 409
+PASS late two days -> 200
+PASS late five days damage excess -> 200
+PASS varied data extension 1 -> 200
+PASS varied data extension 2 -> 200
+PASS varied data extension 5 -> 200
+PASS varied data extension 7 -> 200
+PASS return late boundary 2026-12-20 -> 200
+PASS return late boundary 2026-12-18 -> 200
+PASS return late boundary 2026-12-15 -> 200
+PASS return late boundary 2026-12-21 -> 200
+PASS pickup after period -> 409
+PASS create existing conflict -> 409
+PASS create valid inclusive fees -> 201
+PASS create invalid date -> 400
+PASS create exceeds 14 days -> 400
+PASS create missing device -> 404
+ALL 70 REAL HTTP CHECKS PASSED; MySQL history verified.

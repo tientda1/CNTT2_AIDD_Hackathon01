@@ -1,0 +1,134 @@
+- generic [ref=f1e3]:
+  - heading "LensHub" [level=1] [ref=f1e4]
+  - generic [ref=f1e5]: "Quản lý thuê thiết bị chụp ảnh · Ngày hệ thống: 2026-12-21"
+  - generic [ref=f1e6]:
+    - heading "Tạo đơn thuê" [level=3] [ref=f1e7]
+    - generic [ref=f1e8]:
+      - combobox [ref=f1e9]:
+        - option "Canon EOS R6 (300.000 VND/ngày)" [selected]
+        - option "Sony A7 IV (350.000 VND/ngày)"
+        - option "Fujifilm X-T5 (250.000 VND/ngày)"
+        - option "Canon RF 24-70mm (150.000 VND/ngày)"
+        - option "Sony FE 85mm (120.000 VND/ngày)"
+        - option "Sigma 35mm Art (100.000 VND/ngày)"
+        - option "Extension 1 (101 VND/ngày)"
+        - option "Extension 2 (101 VND/ngày)"
+        - option "Extension 5 (101 VND/ngày)"
+        - option "Extension 7 (101 VND/ngày)"
+        - option "Return boundary (101 VND/ngày)"
+        - option "Return boundary (300.000 VND/ngày)"
+        - option "Return boundary (100.000 VND/ngày)"
+        - option "Return boundary (101 VND/ngày)"
+        - option "Expired reservation (101 VND/ngày)"
+      - textbox "Tên khách" [ref=f1e10]
+      - generic [ref=f1e12]:
+        - text: Từ ngày
+        - textbox "Từ ngày" [ref=f1e13]: 2026-12-24
+      - generic [ref=f1e14]:
+        - text: Đến ngày
+        - textbox "Đến ngày" [ref=f1e15]: 2026-12-25
+      - button "Tạo đơn" [ref=f1e16] [cursor=pointer]
+  - generic [ref=f1e17]:
+    - generic [ref=f1e18]:
+      - generic [ref=f1e19]:
+        - text: Loại thiết bị
+        - combobox "Loại thiết bị" [ref=f1e20]:
+          - option "Tất cả loại"
+          - option "Máy ảnh" [selected]
+          - option "Ống kính"
+      - combobox "Trạng thái" [ref=f1e21]:
+        - option "Tất cả trạng thái"
+        - option "Đã đặt"
+        - option "Đang thuê" [selected]
+        - option "Đã trả"
+        - option "Đã huỷ"
+      - generic [ref=f1e22]:
+        - text: Đang thuê vào ngày
+        - textbox "Đang thuê vào ngày" [active] [ref=f1e23]: 2026-12-22
+    - table [ref=f1e25]:
+      - rowgroup [ref=f1e26]:
+        - row [ref=f1e27]:
+          - columnheader "ID" [ref=f1e28]
+          - columnheader "Thiết bị" [ref=f1e29]
+          - columnheader "Khách" [ref=f1e30]
+          - columnheader "Thời gian" [ref=f1e31]
+          - columnheader "Tiền thuê" [ref=f1e32]
+          - columnheader "Cọc" [ref=f1e33]
+          - columnheader "Trạng thái" [ref=f1e34]
+          - columnheader "Thao tác" [ref=f1e35]
+      - rowgroup [ref=f1e36]:
+        - row [ref=f1e37]:
+          - cell "1" [ref=f1e38]
+          - cell "Canon EOS R6" [ref=f1e39]
+          - cell "Nguyen Minh Anh" [ref=f1e40]
+          - cell "2026-12-21 → 2026-12-30" [ref=f1e41]
+          - cell "2.940.000 VND" [ref=f1e42]
+          - cell "1.000.000 VND" [ref=f1e43]
+          - cell "Đang thuê" [ref=f1e44]
+          - cell [ref=f1e45]:
+            - generic [ref=f1e46]:
+              - button "Chi tiết / Lịch sử" [ref=f1e47] [cursor=pointer]
+              - button "Gia hạn" [ref=f1e48] [cursor=pointer]
+              - button "Trả máy" [ref=f1e49] [cursor=pointer]
+        - row [ref=f1e277]:
+          - cell "21" [ref=f1e278]
+          - cell "Extension 1" [ref=f1e279]
+          - cell "Extension 1" [ref=f1e280]
+          - cell "2026-12-18 → 2026-12-23" [ref=f1e281]
+          - cell "202 VND" [ref=f1e282]
+          - cell "1.000 VND" [ref=f1e283]
+          - cell "Đang thuê" [ref=f1e284]
+          - cell [ref=f1e285]:
+            - generic [ref=f1e286]:
+              - button "Chi tiết / Lịch sử" [ref=f1e287] [cursor=pointer]
+              - button "Gia hạn" [ref=f1e288] [cursor=pointer]
+              - button "Trả máy" [ref=f1e289] [cursor=pointer]
+        - row [ref=f1e290]:
+          - cell "22" [ref=f1e291]
+          - cell "Extension 2" [ref=f1e292]
+          - cell "Extension 2" [ref=f1e293]
+          - cell "2026-12-18 → 2026-12-24" [ref=f1e294]
+          - cell "303 VND" [ref=f1e295]
+          - cell "1.000 VND" [ref=f1e296]
+          - cell "Đang thuê" [ref=f1e297]
+          - cell [ref=f1e298]:
+            - generic [ref=f1e299]:
+              - button "Chi tiết / Lịch sử" [ref=f1e300] [cursor=pointer]
+              - button "Gia hạn" [ref=f1e301] [cursor=pointer]
+              - button "Trả máy" [ref=f1e302] [cursor=pointer]
+        - row [ref=f1e303]:
+          - cell "23" [ref=f1e304]
+          - cell "Extension 5" [ref=f1e305]
+          - cell "Extension 5" [ref=f1e306]
+          - cell "2026-12-18 → 2026-12-27" [ref=f1e307]
+          - cell "566 VND" [ref=f1e308]
+          - cell "1.000 VND" [ref=f1e309]
+          - cell "Đang thuê" [ref=f1e310]
+          - cell [ref=f1e311]:
+            - generic [ref=f1e312]:
+              - button "Chi tiết / Lịch sử" [ref=f1e313] [cursor=pointer]
+              - button "Gia hạn" [ref=f1e314] [cursor=pointer]
+              - button "Trả máy" [ref=f1e315] [cursor=pointer]
+        - row [ref=f1e316]:
+          - cell "24" [ref=f1e317]
+          - cell "Extension 7" [ref=f1e318]
+          - cell "Extension 7" [ref=f1e319]
+          - cell "2026-12-18 → 2026-12-29" [ref=f1e320]
+          - cell "727 VND" [ref=f1e321]
+          - cell "1.000 VND" [ref=f1e322]
+          - cell "Đang thuê" [ref=f1e323]
+          - cell [ref=f1e324]:
+            - generic [ref=f1e325]:
+              - button "Chi tiết / Lịch sử" [ref=f1e326] [cursor=pointer]
+              - button "Gia hạn" [ref=f1e327] [cursor=pointer]
+              - button "Trả máy" [ref=f1e328] [cursor=pointer]
+  - generic [ref=f1e399]:
+    - heading "Báo cáo trả máy" [level=3] [ref=f1e400]
+    - generic [ref=f1e401]:
+      - generic [ref=f1e402]:
+        - text: Từ ngày
+        - textbox "Từ ngày" [required] [ref=f1e403]: 2026-12-01
+      - generic [ref=f1e404]:
+        - text: Đến ngày
+        - textbox "Đến ngày" [required] [ref=f1e405]: 2026-12-21
+      - button "Xem báo cáo" [ref=f1e406] [cursor=pointer]

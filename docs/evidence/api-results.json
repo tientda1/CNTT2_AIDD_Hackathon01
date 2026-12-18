@@ -1,0 +1,1712 @@
+[
+  {
+    "name": "today unchanged",
+    "method": "GET",
+    "path": "/health",
+    "body": null,
+    "status": 200,
+    "response": {
+      "today": "2026-12-21",
+      "ok": true
+    },
+    "passed": true
+  },
+  {
+    "name": "inclusive end date",
+    "method": "GET",
+    "path": "/rentals?date=2026-12-22",
+    "body": null,
+    "status": 200,
+    "response": {
+      "rentals": [
+        {
+          "id": 1,
+          "device": {
+            "id": 1,
+            "name": "Canon EOS R6",
+            "category": "CAMERA",
+            "dailyRate": 300000,
+            "deposit": 1000000
+          },
+          "customerName": "Nguyen Minh Anh",
+          "startDate": "2026-12-21",
+          "endDate": "2026-12-23",
+          "rentalFee": 900000,
+          "deposit": 1000000,
+          "status": "RESERVED",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        },
+        {
+          "id": 3,
+          "device": {
+            "id": 3,
+            "name": "Fujifilm X-T5",
+            "category": "CAMERA",
+            "dailyRate": 250000,
+            "deposit": 800000
+          },
+          "customerName": "Le Thu Ha",
+          "startDate": "2026-12-19",
+          "endDate": "2026-12-22",
+          "rentalFee": 1000000,
+          "deposit": 800000,
+          "status": "PICKED_UP",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        },
+        {
+          "id": 6,
+          "device": {
+            "id": 5,
+            "name": "Sony FE 85mm",
+            "category": "LENS",
+            "dailyRate": 120000,
+            "deposit": 500000
+          },
+          "customerName": "Vo Lan Chi",
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-22",
+          "rentalFee": 360000,
+          "deposit": 500000,
+          "status": "PICKED_UP",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        },
+        {
+          "id": 7,
+          "device": {
+            "id": 6,
+            "name": "Sigma 35mm Art",
+            "category": "LENS",
+            "dailyRate": 100000,
+            "deposit": 400000
+          },
+          "customerName": "Hoang Duc Anh",
+          "startDate": "2026-12-18",
+          "endDate": "2026-12-23",
+          "rentalFee": 600000,
+          "deposit": 400000,
+          "status": "PICKED_UP",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        }
+      ]
+    },
+    "passed": true
+  },
+  {
+    "name": "combined filters",
+    "method": "GET",
+    "path": "/rentals?date=2026-12-22&status=PICKED_UP&category=CAMERA",
+    "body": null,
+    "status": 200,
+    "response": {
+      "rentals": [
+        {
+          "id": 3,
+          "device": {
+            "id": 3,
+            "name": "Fujifilm X-T5",
+            "category": "CAMERA",
+            "dailyRate": 250000,
+            "deposit": 800000
+          },
+          "customerName": "Le Thu Ha",
+          "startDate": "2026-12-19",
+          "endDate": "2026-12-22",
+          "rentalFee": 1000000,
+          "deposit": 800000,
+          "status": "PICKED_UP",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        }
+      ]
+    },
+    "passed": true
+  },
+  {
+    "name": "lens filter",
+    "method": "GET",
+    "path": "/rentals?category=LENS",
+    "body": null,
+    "status": 200,
+    "response": {
+      "rentals": [
+        {
+          "id": 4,
+          "device": {
+            "id": 4,
+            "name": "Canon RF 24-70mm",
+            "category": "LENS",
+            "dailyRate": 150000,
+            "deposit": 600000
+          },
+          "customerName": "Pham Gia Huy",
+          "startDate": "2026-12-23",
+          "endDate": "2026-12-25",
+          "rentalFee": 450000,
+          "deposit": 600000,
+          "status": "RESERVED",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        },
+        {
+          "id": 5,
+          "device": {
+            "id": 4,
+            "name": "Canon RF 24-70mm",
+            "category": "LENS",
+            "dailyRate": 150000,
+            "deposit": 600000
+          },
+          "customerName": "Do Hai Nam",
+          "startDate": "2026-12-28",
+          "endDate": "2026-12-30",
+          "rentalFee": 450000,
+          "deposit": 600000,
+          "status": "RESERVED",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        },
+        {
+          "id": 6,
+          "device": {
+            "id": 5,
+            "name": "Sony FE 85mm",
+            "category": "LENS",
+            "dailyRate": 120000,
+            "deposit": 500000
+          },
+          "customerName": "Vo Lan Chi",
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-22",
+          "rentalFee": 360000,
+          "deposit": 500000,
+          "status": "PICKED_UP",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        },
+        {
+          "id": 7,
+          "device": {
+            "id": 6,
+            "name": "Sigma 35mm Art",
+            "category": "LENS",
+            "dailyRate": 100000,
+            "deposit": 400000
+          },
+          "customerName": "Hoang Duc Anh",
+          "startDate": "2026-12-18",
+          "endDate": "2026-12-23",
+          "rentalFee": 600000,
+          "deposit": 400000,
+          "status": "PICKED_UP",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        },
+        {
+          "id": 8,
+          "device": {
+            "id": 6,
+            "name": "Sigma 35mm Art",
+            "category": "LENS",
+            "dailyRate": 100000,
+            "deposit": 400000
+          },
+          "customerName": "Bui Thanh Mai",
+          "startDate": "2026-12-24",
+          "endDate": "2026-12-25",
+          "rentalFee": 200000,
+          "deposit": 400000,
+          "status": "RESERVED",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        },
+        {
+          "id": 12,
+          "device": {
+            "id": 5,
+            "name": "Sony FE 85mm",
+            "category": "LENS",
+            "dailyRate": 120000,
+            "deposit": 500000
+          },
+          "customerName": "Trinh Van Long",
+          "startDate": "2026-12-23",
+          "endDate": "2026-12-24",
+          "rentalFee": 240000,
+          "deposit": 500000,
+          "status": "CANCELLED",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        },
+        {
+          "id": 14,
+          "device": {
+            "id": 4,
+            "name": "Canon RF 24-70mm",
+            "category": "LENS",
+            "dailyRate": 150000,
+            "deposit": 600000
+          },
+          "customerName": "Cao Minh Tri",
+          "startDate": "2026-12-12",
+          "endDate": "2026-12-14",
+          "rentalFee": 450000,
+          "deposit": 600000,
+          "status": "RETURNED",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 150000,
+          "damageFee": 0,
+          "refundAmount": 450000,
+          "extraCharge": 0,
+          "returnedDate": "2026-12-16"
+        },
+        {
+          "id": 15,
+          "device": {
+            "id": 5,
+            "name": "Sony FE 85mm",
+            "category": "LENS",
+            "dailyRate": 120000,
+            "deposit": 500000
+          },
+          "customerName": "Phan Ngoc Han",
+          "startDate": "2026-12-13",
+          "endDate": "2026-12-15",
+          "rentalFee": 240000,
+          "deposit": 500000,
+          "status": "RETURNED",
+          "extensionCount": 1,
+          "extensionFee": 120000,
+          "lateFee": 240000,
+          "damageFee": 80000,
+          "refundAmount": 180000,
+          "extraCharge": 0,
+          "returnedDate": "2026-12-18"
+        },
+        {
+          "id": 17,
+          "device": {
+            "id": 6,
+            "name": "Sigma 35mm Art",
+            "category": "LENS",
+            "dailyRate": 100000,
+            "deposit": 400000
+          },
+          "customerName": "Kieu Anh Tuan",
+          "startDate": "2026-12-10",
+          "endDate": "2026-12-12",
+          "rentalFee": 300000,
+          "deposit": 400000,
+          "status": "RETURNED",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 400000,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": "2026-12-20"
+        },
+        {
+          "id": 20,
+          "device": {
+            "id": 5,
+            "name": "Sony FE 85mm",
+            "category": "LENS",
+            "dailyRate": 120000,
+            "deposit": 500000
+          },
+          "customerName": "To Gia Bao",
+          "startDate": "2026-12-26",
+          "endDate": "2026-12-27",
+          "rentalFee": 240000,
+          "deposit": 500000,
+          "status": "RESERVED",
+          "extensionCount": 0,
+          "extensionFee": 0,
+          "lateFee": 0,
+          "damageFee": 0,
+          "refundAmount": 0,
+          "extraCharge": 0,
+          "returnedDate": null
+        }
+      ]
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid filter date=2026-13-01",
+    "method": "GET",
+    "path": "/rentals?date=2026-13-01",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "date is not a valid calendar date"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid filter date=2026-02-30",
+    "method": "GET",
+    "path": "/rentals?date=2026-02-30",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "date is not a valid calendar date"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid filter date=2026-2-01",
+    "method": "GET",
+    "path": "/rentals?date=2026-2-01",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "date must be a valid YYYY-MM-DD date"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid filter category=OTHER",
+    "method": "GET",
+    "path": "/rentals?category=OTHER",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "Invalid category filter"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid filter status=OTHER",
+    "method": "GET",
+    "path": "/rentals?status=OTHER",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "Invalid status filter"
+    },
+    "passed": true
+  },
+  {
+    "name": "baseline report",
+    "method": "GET",
+    "path": "/reports/returns?from=2026-12-01&to=2026-12-20",
+    "body": null,
+    "status": 200,
+    "response": {
+      "to": "2026-12-20",
+      "from": "2026-12-01",
+      "lateCount": 3,
+      "latePercentage": 60,
+      "revenue": 4280000,
+      "returnedCount": 5
+    },
+    "passed": true
+  },
+  {
+    "name": "report inclusive single day",
+    "method": "GET",
+    "path": "/reports/returns?from=2026-12-18&to=2026-12-18",
+    "body": null,
+    "status": 200,
+    "response": {
+      "to": "2026-12-18",
+      "from": "2026-12-18",
+      "lateCount": 1,
+      "latePercentage": 100,
+      "revenue": 680000,
+      "returnedCount": 1
+    },
+    "passed": true
+  },
+  {
+    "name": "report empty",
+    "method": "GET",
+    "path": "/reports/returns?from=2027-01-01&to=2027-01-01",
+    "body": null,
+    "status": 200,
+    "response": {
+      "to": "2027-01-01",
+      "from": "2027-01-01",
+      "lateCount": 0,
+      "latePercentage": 0,
+      "revenue": 0,
+      "returnedCount": 0
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid report ",
+    "method": "GET",
+    "path": "/reports/returns",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "from must be a valid YYYY-MM-DD date"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid report ?from=2026-12-01",
+    "method": "GET",
+    "path": "/reports/returns?from=2026-12-01",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "to must be a valid YYYY-MM-DD date"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid report ?from=2026-02-30&to=2026-12-21",
+    "method": "GET",
+    "path": "/reports/returns?from=2026-02-30&to=2026-12-21",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "from is not a valid calendar date"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid report ?from=2026-12-22&to=2026-12-21",
+    "method": "GET",
+    "path": "/reports/returns?from=2026-12-22&to=2026-12-21",
+    "body": null,
+    "status": 400,
+    "response": {
+      "error": "from must not be after to"
+    },
+    "passed": true
+  },
+  {
+    "name": "pickup before period",
+    "method": "POST",
+    "path": "/rentals/2/pickup",
+    "body": null,
+    "status": 409,
+    "response": {
+      "error": "Pick-up is only allowed during the rental period"
+    },
+    "passed": true
+  },
+  {
+    "name": "pickup active",
+    "method": "POST",
+    "path": "/rentals/3/pickup",
+    "body": null,
+    "status": 409,
+    "response": {
+      "error": "Only RESERVED rentals can be picked up"
+    },
+    "passed": true
+  },
+  {
+    "name": "pickup missing",
+    "method": "POST",
+    "path": "/rentals/999999/pickup",
+    "body": null,
+    "status": 404,
+    "response": {
+      "error": "Rental not found"
+    },
+    "passed": true
+  },
+  {
+    "name": "pickup success",
+    "method": "POST",
+    "path": "/rentals/1/pickup",
+    "body": null,
+    "status": 200,
+    "response": {
+      "rental": {
+        "id": 1,
+        "device": {
+          "id": 1,
+          "name": "Canon EOS R6",
+          "category": "CAMERA",
+          "dailyRate": 300000,
+          "deposit": 1000000
+        },
+        "customerName": "Nguyen Minh Anh",
+        "startDate": "2026-12-21",
+        "endDate": "2026-12-23",
+        "rentalFee": 900000,
+        "deposit": 1000000,
+        "status": "PICKED_UP",
+        "extensionCount": 0,
+        "extensionFee": 0,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 0,
+        "extraCharge": 0,
+        "returnedDate": null
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "pickup repeat",
+    "method": "POST",
+    "path": "/rentals/1/pickup",
+    "body": null,
+    "status": 409,
+    "response": {
+      "error": "Only RESERVED rentals can be picked up"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid extension 2026-13-01",
+    "method": "POST",
+    "path": "/rentals/1/extend",
+    "body": {
+      "newEndDate": "2026-13-01"
+    },
+    "status": 400,
+    "response": {
+      "error": "newEndDate is not a valid calendar date"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid extension 2026-02-30",
+    "method": "POST",
+    "path": "/rentals/1/extend",
+    "body": {
+      "newEndDate": "2026-02-30"
+    },
+    "status": 400,
+    "response": {
+      "error": "newEndDate is not a valid calendar date"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid extension 2026-12-23",
+    "method": "POST",
+    "path": "/rentals/1/extend",
+    "body": {
+      "newEndDate": "2026-12-23"
+    },
+    "status": 400,
+    "response": {
+      "error": "An extension must add 1 to 7 days"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid extension 2026-12-22",
+    "method": "POST",
+    "path": "/rentals/1/extend",
+    "body": {
+      "newEndDate": "2026-12-22"
+    },
+    "status": 400,
+    "response": {
+      "error": "An extension must add 1 to 7 days"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid extension 2026-12-31",
+    "method": "POST",
+    "path": "/rentals/1/extend",
+    "body": {
+      "newEndDate": "2026-12-31"
+    },
+    "status": 400,
+    "response": {
+      "error": "An extension must add 1 to 7 days"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid extension None",
+    "method": "POST",
+    "path": "/rentals/1/extend",
+    "body": {
+      "newEndDate": null
+    },
+    "status": 400,
+    "response": {
+      "error": "newEndDate must be a valid YYYY-MM-DD date"
+    },
+    "passed": true
+  },
+  {
+    "name": "extend 3 days full price",
+    "method": "POST",
+    "path": "/rentals/1/extend",
+    "body": {
+      "newEndDate": "2026-12-26"
+    },
+    "status": 200,
+    "response": {
+      "fee": 900000,
+      "history": [
+        {
+          "id": 1,
+          "rentalId": 1,
+          "oldEndDate": "2026-12-23",
+          "newEndDate": "2026-12-26",
+          "addedDays": 3,
+          "fee": 900000,
+          "createdAt": "2026-12-21"
+        }
+      ],
+      "rental": {
+        "id": 1,
+        "device": {
+          "id": 1,
+          "name": "Canon EOS R6",
+          "category": "CAMERA",
+          "dailyRate": 300000,
+          "deposit": 1000000
+        },
+        "customerName": "Nguyen Minh Anh",
+        "startDate": "2026-12-21",
+        "endDate": "2026-12-26",
+        "rentalFee": 900000,
+        "deposit": 1000000,
+        "status": "PICKED_UP",
+        "extensionCount": 1,
+        "extensionFee": 900000,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 0,
+        "extraCharge": 0,
+        "returnedDate": null
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "extend 4 days tiered",
+    "method": "POST",
+    "path": "/rentals/1/extend",
+    "body": {
+      "newEndDate": "2026-12-30"
+    },
+    "status": 200,
+    "response": {
+      "fee": 1140000,
+      "history": [
+        {
+          "id": 1,
+          "rentalId": 1,
+          "oldEndDate": "2026-12-23",
+          "newEndDate": "2026-12-26",
+          "addedDays": 3,
+          "fee": 900000,
+          "createdAt": "2026-12-21"
+        },
+        {
+          "id": 2,
+          "rentalId": 1,
+          "oldEndDate": "2026-12-26",
+          "newEndDate": "2026-12-30",
+          "addedDays": 4,
+          "fee": 1140000,
+          "createdAt": "2026-12-21"
+        }
+      ],
+      "rental": {
+        "id": 1,
+        "device": {
+          "id": 1,
+          "name": "Canon EOS R6",
+          "category": "CAMERA",
+          "dailyRate": 300000,
+          "deposit": 1000000
+        },
+        "customerName": "Nguyen Minh Anh",
+        "startDate": "2026-12-21",
+        "endDate": "2026-12-30",
+        "rentalFee": 900000,
+        "deposit": 1000000,
+        "status": "PICKED_UP",
+        "extensionCount": 2,
+        "extensionFee": 2040000,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 0,
+        "extraCharge": 0,
+        "returnedDate": null
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "third extension rejected",
+    "method": "POST",
+    "path": "/rentals/1/extend",
+    "body": {
+      "newEndDate": "2026-12-31"
+    },
+    "status": 409,
+    "response": {
+      "error": "Maximum extension limit (2) reached"
+    },
+    "passed": true
+  },
+  {
+    "name": "seed count two rejected",
+    "method": "POST",
+    "path": "/rentals/9/extend",
+    "body": {
+      "newEndDate": "2026-12-30"
+    },
+    "status": 409,
+    "response": {
+      "error": "Maximum extension limit (2) reached"
+    },
+    "passed": true
+  },
+  {
+    "name": "extend invalid state or overdue 10",
+    "method": "POST",
+    "path": "/rentals/10/extend",
+    "body": {
+      "newEndDate": "2026-12-24"
+    },
+    "status": 409,
+    "response": {
+      "error": "Overdue rentals cannot be extended"
+    },
+    "passed": true
+  },
+  {
+    "name": "extend invalid state or overdue 11",
+    "method": "POST",
+    "path": "/rentals/11/extend",
+    "body": {
+      "newEndDate": "2026-12-24"
+    },
+    "status": 409,
+    "response": {
+      "error": "Overdue rentals cannot be extended"
+    },
+    "passed": true
+  },
+  {
+    "name": "extend invalid state or overdue 12",
+    "method": "POST",
+    "path": "/rentals/12/extend",
+    "body": {
+      "newEndDate": "2026-12-24"
+    },
+    "status": 409,
+    "response": {
+      "error": "Only active rentals can be extended"
+    },
+    "passed": true
+  },
+  {
+    "name": "extend invalid state or overdue 13",
+    "method": "POST",
+    "path": "/rentals/13/extend",
+    "body": {
+      "newEndDate": "2026-12-24"
+    },
+    "status": 409,
+    "response": {
+      "error": "Only active rentals can be extended"
+    },
+    "passed": true
+  },
+  {
+    "name": "extend missing",
+    "method": "POST",
+    "path": "/rentals/999999/extend",
+    "body": {
+      "newEndDate": "2026-12-24"
+    },
+    "status": 404,
+    "response": {
+      "error": "Rental not found"
+    },
+    "passed": true
+  },
+  {
+    "name": "conflict exactly last added day",
+    "method": "POST",
+    "path": "/rentals/4/extend",
+    "body": {
+      "newEndDate": "2026-12-28"
+    },
+    "status": 409,
+    "response": {
+      "error": "Device is booked during the extra days"
+    },
+    "passed": true
+  },
+  {
+    "name": "conflict next day",
+    "method": "POST",
+    "path": "/rentals/7/extend",
+    "body": {
+      "newEndDate": "2026-12-24"
+    },
+    "status": 409,
+    "response": {
+      "error": "Device is booked during the extra days"
+    },
+    "passed": true
+  },
+  {
+    "name": "cancelled rental does not block",
+    "method": "POST",
+    "path": "/rentals/6/extend",
+    "body": {
+      "newEndDate": "2026-12-24"
+    },
+    "status": 200,
+    "response": {
+      "fee": 240000,
+      "history": [
+        {
+          "id": 3,
+          "rentalId": 6,
+          "oldEndDate": "2026-12-22",
+          "newEndDate": "2026-12-24",
+          "addedDays": 2,
+          "fee": 240000,
+          "createdAt": "2026-12-21"
+        }
+      ],
+      "rental": {
+        "id": 6,
+        "device": {
+          "id": 5,
+          "name": "Sony FE 85mm",
+          "category": "LENS",
+          "dailyRate": 120000,
+          "deposit": 500000
+        },
+        "customerName": "Vo Lan Chi",
+        "startDate": "2026-12-20",
+        "endDate": "2026-12-24",
+        "rentalFee": 360000,
+        "deposit": 500000,
+        "status": "PICKED_UP",
+        "extensionCount": 1,
+        "extensionFee": 240000,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 0,
+        "extraCharge": 0,
+        "returnedDate": null
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "other reservation blocks",
+    "method": "POST",
+    "path": "/rentals/6/extend",
+    "body": {
+      "newEndDate": "2026-12-26"
+    },
+    "status": 409,
+    "response": {
+      "error": "Device is booked during the extra days"
+    },
+    "passed": true
+  },
+  {
+    "name": "history detail",
+    "method": "GET",
+    "path": "/rentals/1",
+    "body": null,
+    "status": 200,
+    "response": {
+      "history": [
+        {
+          "id": 1,
+          "rentalId": 1,
+          "oldEndDate": "2026-12-23",
+          "newEndDate": "2026-12-26",
+          "addedDays": 3,
+          "fee": 900000,
+          "createdAt": "2026-12-21"
+        },
+        {
+          "id": 2,
+          "rentalId": 1,
+          "oldEndDate": "2026-12-26",
+          "newEndDate": "2026-12-30",
+          "addedDays": 4,
+          "fee": 1140000,
+          "createdAt": "2026-12-21"
+        }
+      ],
+      "rental": {
+        "id": 1,
+        "device": {
+          "id": 1,
+          "name": "Canon EOS R6",
+          "category": "CAMERA",
+          "dailyRate": 300000,
+          "deposit": 1000000
+        },
+        "customerName": "Nguyen Minh Anh",
+        "startDate": "2026-12-21",
+        "endDate": "2026-12-30",
+        "rentalFee": 900000,
+        "deposit": 1000000,
+        "status": "PICKED_UP",
+        "extensionCount": 2,
+        "extensionFee": 2040000,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 0,
+        "extraCharge": 0,
+        "returnedDate": null
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid damage -1",
+    "method": "POST",
+    "path": "/rentals/3/return",
+    "body": {
+      "damageFee": -1
+    },
+    "status": 400,
+    "response": {
+      "error": "damageFee must be a nonnegative integer"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid damage 1.5",
+    "method": "POST",
+    "path": "/rentals/3/return",
+    "body": {
+      "damageFee": 1.5
+    },
+    "status": 400,
+    "response": {
+      "error": "damageFee must be a nonnegative integer"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid damage 100",
+    "method": "POST",
+    "path": "/rentals/3/return",
+    "body": {
+      "damageFee": "100"
+    },
+    "status": 400,
+    "response": {
+      "error": "damageFee must be a nonnegative integer"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid damage abc",
+    "method": "POST",
+    "path": "/rentals/3/return",
+    "body": {
+      "damageFee": "abc"
+    },
+    "status": 400,
+    "response": {
+      "error": "damageFee must be a nonnegative integer"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid damage None",
+    "method": "POST",
+    "path": "/rentals/3/return",
+    "body": {
+      "damageFee": null
+    },
+    "status": 400,
+    "response": {
+      "error": "damageFee must be a nonnegative integer"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid damage True",
+    "method": "POST",
+    "path": "/rentals/3/return",
+    "body": {
+      "damageFee": true
+    },
+    "status": 400,
+    "response": {
+      "error": "damageFee must be a nonnegative integer"
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid damage 2147483648",
+    "method": "POST",
+    "path": "/rentals/3/return",
+    "body": {
+      "damageFee": 2147483648
+    },
+    "status": 400,
+    "response": {
+      "error": "damageFee must be a nonnegative integer"
+    },
+    "passed": true
+  },
+  {
+    "name": "return wrong state",
+    "method": "POST",
+    "path": "/rentals/2/return",
+    "body": {},
+    "status": 409,
+    "response": {
+      "error": "Only PICKED_UP rentals can be returned"
+    },
+    "passed": true
+  },
+  {
+    "name": "return missing",
+    "method": "POST",
+    "path": "/rentals/999999/return",
+    "body": {},
+    "status": 404,
+    "response": {
+      "error": "Rental not found"
+    },
+    "passed": true
+  },
+  {
+    "name": "early return no rental refund",
+    "method": "POST",
+    "path": "/rentals/3/return",
+    "body": {},
+    "status": 200,
+    "response": {
+      "rental": {
+        "id": 3,
+        "device": {
+          "id": 3,
+          "name": "Fujifilm X-T5",
+          "category": "CAMERA",
+          "dailyRate": 250000,
+          "deposit": 800000
+        },
+        "customerName": "Le Thu Ha",
+        "startDate": "2026-12-19",
+        "endDate": "2026-12-22",
+        "rentalFee": 1000000,
+        "deposit": 800000,
+        "status": "RETURNED",
+        "extensionCount": 0,
+        "extensionFee": 0,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 800000,
+        "extraCharge": 0,
+        "returnedDate": "2026-12-21"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "returned pickup rejected",
+    "method": "POST",
+    "path": "/rentals/3/pickup",
+    "body": null,
+    "status": 409,
+    "response": {
+      "error": "Only RESERVED rentals can be picked up"
+    },
+    "passed": true
+  },
+  {
+    "name": "returned extension rejected",
+    "method": "POST",
+    "path": "/rentals/3/extend",
+    "body": {
+      "newEndDate": "2026-12-24"
+    },
+    "status": 409,
+    "response": {
+      "error": "Only active rentals can be extended"
+    },
+    "passed": true
+  },
+  {
+    "name": "returned return rejected",
+    "method": "POST",
+    "path": "/rentals/3/return",
+    "body": {},
+    "status": 409,
+    "response": {
+      "error": "Only PICKED_UP rentals can be returned"
+    },
+    "passed": true
+  },
+  {
+    "name": "late two days",
+    "method": "POST",
+    "path": "/rentals/10/return",
+    "body": {},
+    "status": 200,
+    "response": {
+      "rental": {
+        "id": 10,
+        "device": {
+          "id": 1,
+          "name": "Canon EOS R6",
+          "category": "CAMERA",
+          "dailyRate": 300000,
+          "deposit": 1000000
+        },
+        "customerName": "Ngo Bao Chau",
+        "startDate": "2026-12-16",
+        "endDate": "2026-12-19",
+        "rentalFee": 1200000,
+        "deposit": 1000000,
+        "status": "RETURNED",
+        "extensionCount": 0,
+        "extensionFee": 0,
+        "lateFee": 300000,
+        "damageFee": 0,
+        "refundAmount": 700000,
+        "extraCharge": 0,
+        "returnedDate": "2026-12-21"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "late five days damage excess",
+    "method": "POST",
+    "path": "/rentals/11/return",
+    "body": {
+      "damageFee": 150000
+    },
+    "status": 200,
+    "response": {
+      "rental": {
+        "id": 11,
+        "device": {
+          "id": 2,
+          "name": "Sony A7 IV",
+          "category": "CAMERA",
+          "dailyRate": 350000,
+          "deposit": 1200000
+        },
+        "customerName": "Ly Hoang Yen",
+        "startDate": "2026-12-12",
+        "endDate": "2026-12-16",
+        "rentalFee": 1750000,
+        "deposit": 1200000,
+        "status": "RETURNED",
+        "extensionCount": 0,
+        "extensionFee": 0,
+        "lateFee": 1200000,
+        "damageFee": 150000,
+        "refundAmount": 0,
+        "extraCharge": 150000,
+        "returnedDate": "2026-12-21"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "varied data extension 1",
+    "method": "POST",
+    "path": "/rentals/21/extend",
+    "body": {
+      "newEndDate": "2026-12-23"
+    },
+    "status": 200,
+    "response": {
+      "fee": 101,
+      "history": [
+        {
+          "id": 4,
+          "rentalId": 21,
+          "oldEndDate": "2026-12-22",
+          "newEndDate": "2026-12-23",
+          "addedDays": 1,
+          "fee": 101,
+          "createdAt": "2026-12-21"
+        }
+      ],
+      "rental": {
+        "id": 21,
+        "device": {
+          "id": 8,
+          "name": "Extension 1",
+          "category": "CAMERA",
+          "dailyRate": 101,
+          "deposit": 1000
+        },
+        "customerName": "Extension 1",
+        "startDate": "2026-12-18",
+        "endDate": "2026-12-23",
+        "rentalFee": 101,
+        "deposit": 1000,
+        "status": "PICKED_UP",
+        "extensionCount": 1,
+        "extensionFee": 101,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 0,
+        "extraCharge": 0,
+        "returnedDate": null
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "varied data extension 2",
+    "method": "POST",
+    "path": "/rentals/22/extend",
+    "body": {
+      "newEndDate": "2026-12-24"
+    },
+    "status": 200,
+    "response": {
+      "fee": 202,
+      "history": [
+        {
+          "id": 5,
+          "rentalId": 22,
+          "oldEndDate": "2026-12-22",
+          "newEndDate": "2026-12-24",
+          "addedDays": 2,
+          "fee": 202,
+          "createdAt": "2026-12-21"
+        }
+      ],
+      "rental": {
+        "id": 22,
+        "device": {
+          "id": 9,
+          "name": "Extension 2",
+          "category": "CAMERA",
+          "dailyRate": 101,
+          "deposit": 1000
+        },
+        "customerName": "Extension 2",
+        "startDate": "2026-12-18",
+        "endDate": "2026-12-24",
+        "rentalFee": 101,
+        "deposit": 1000,
+        "status": "PICKED_UP",
+        "extensionCount": 1,
+        "extensionFee": 202,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 0,
+        "extraCharge": 0,
+        "returnedDate": null
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "varied data extension 5",
+    "method": "POST",
+    "path": "/rentals/23/extend",
+    "body": {
+      "newEndDate": "2026-12-27"
+    },
+    "status": 200,
+    "response": {
+      "fee": 465,
+      "history": [
+        {
+          "id": 6,
+          "rentalId": 23,
+          "oldEndDate": "2026-12-22",
+          "newEndDate": "2026-12-27",
+          "addedDays": 5,
+          "fee": 465,
+          "createdAt": "2026-12-21"
+        }
+      ],
+      "rental": {
+        "id": 23,
+        "device": {
+          "id": 10,
+          "name": "Extension 5",
+          "category": "CAMERA",
+          "dailyRate": 101,
+          "deposit": 1000
+        },
+        "customerName": "Extension 5",
+        "startDate": "2026-12-18",
+        "endDate": "2026-12-27",
+        "rentalFee": 101,
+        "deposit": 1000,
+        "status": "PICKED_UP",
+        "extensionCount": 1,
+        "extensionFee": 465,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 0,
+        "extraCharge": 0,
+        "returnedDate": null
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "varied data extension 7",
+    "method": "POST",
+    "path": "/rentals/24/extend",
+    "body": {
+      "newEndDate": "2026-12-29"
+    },
+    "status": 200,
+    "response": {
+      "fee": 626,
+      "history": [
+        {
+          "id": 7,
+          "rentalId": 24,
+          "oldEndDate": "2026-12-22",
+          "newEndDate": "2026-12-29",
+          "addedDays": 7,
+          "fee": 626,
+          "createdAt": "2026-12-21"
+        }
+      ],
+      "rental": {
+        "id": 24,
+        "device": {
+          "id": 11,
+          "name": "Extension 7",
+          "category": "CAMERA",
+          "dailyRate": 101,
+          "deposit": 1000
+        },
+        "customerName": "Extension 7",
+        "startDate": "2026-12-18",
+        "endDate": "2026-12-29",
+        "rentalFee": 101,
+        "deposit": 1000,
+        "status": "PICKED_UP",
+        "extensionCount": 1,
+        "extensionFee": 626,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 0,
+        "extraCharge": 0,
+        "returnedDate": null
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "return late boundary 2026-12-20",
+    "method": "POST",
+    "path": "/rentals/25/return",
+    "body": {},
+    "status": 200,
+    "response": {
+      "rental": {
+        "id": 25,
+        "device": {
+          "id": 12,
+          "name": "Return boundary",
+          "category": "CAMERA",
+          "dailyRate": 101,
+          "deposit": 1000
+        },
+        "customerName": "Return boundary",
+        "startDate": "2026-12-18",
+        "endDate": "2026-12-20",
+        "rentalFee": 101,
+        "deposit": 1000,
+        "status": "RETURNED",
+        "extensionCount": 0,
+        "extensionFee": 0,
+        "lateFee": 51,
+        "damageFee": 0,
+        "refundAmount": 949,
+        "extraCharge": 0,
+        "returnedDate": "2026-12-21"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "return late boundary 2026-12-18",
+    "method": "POST",
+    "path": "/rentals/26/return",
+    "body": {},
+    "status": 200,
+    "response": {
+      "rental": {
+        "id": 26,
+        "device": {
+          "id": 13,
+          "name": "Return boundary",
+          "category": "CAMERA",
+          "dailyRate": 300000,
+          "deposit": 2000000
+        },
+        "customerName": "Return boundary",
+        "startDate": "2026-12-18",
+        "endDate": "2026-12-18",
+        "rentalFee": 300000,
+        "deposit": 2000000,
+        "status": "RETURNED",
+        "extensionCount": 0,
+        "extensionFee": 0,
+        "lateFee": 600000,
+        "damageFee": 0,
+        "refundAmount": 1400000,
+        "extraCharge": 0,
+        "returnedDate": "2026-12-21"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "return late boundary 2026-12-15",
+    "method": "POST",
+    "path": "/rentals/27/return",
+    "body": {},
+    "status": 200,
+    "response": {
+      "rental": {
+        "id": 27,
+        "device": {
+          "id": 14,
+          "name": "Return boundary",
+          "category": "CAMERA",
+          "dailyRate": 100000,
+          "deposit": 120000
+        },
+        "customerName": "Return boundary",
+        "startDate": "2026-12-18",
+        "endDate": "2026-12-15",
+        "rentalFee": 100000,
+        "deposit": 120000,
+        "status": "RETURNED",
+        "extensionCount": 0,
+        "extensionFee": 0,
+        "lateFee": 120000,
+        "damageFee": 0,
+        "refundAmount": 0,
+        "extraCharge": 0,
+        "returnedDate": "2026-12-21"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "return late boundary 2026-12-21",
+    "method": "POST",
+    "path": "/rentals/28/return",
+    "body": {},
+    "status": 200,
+    "response": {
+      "rental": {
+        "id": 28,
+        "device": {
+          "id": 15,
+          "name": "Return boundary",
+          "category": "CAMERA",
+          "dailyRate": 101,
+          "deposit": 1000
+        },
+        "customerName": "Return boundary",
+        "startDate": "2026-12-18",
+        "endDate": "2026-12-21",
+        "rentalFee": 101,
+        "deposit": 1000,
+        "status": "RETURNED",
+        "extensionCount": 0,
+        "extensionFee": 0,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 1000,
+        "extraCharge": 0,
+        "returnedDate": "2026-12-21"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "pickup after period",
+    "method": "POST",
+    "path": "/rentals/29/pickup",
+    "body": null,
+    "status": 409,
+    "response": {
+      "error": "Pick-up is only allowed during the rental period"
+    },
+    "passed": true
+  },
+  {
+    "name": "create existing conflict",
+    "method": "POST",
+    "path": "/rentals",
+    "body": {
+      "deviceId": 4,
+      "customerName": "Conflict",
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-29"
+    },
+    "status": 409,
+    "response": {
+      "error": "Device is already rented in this period"
+    },
+    "passed": true
+  },
+  {
+    "name": "create valid inclusive fees",
+    "method": "POST",
+    "path": "/rentals",
+    "body": {
+      "deviceId": 4,
+      "customerName": "New customer",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-02"
+    },
+    "status": 201,
+    "response": {
+      "rental": {
+        "id": 30,
+        "device": {
+          "id": 4,
+          "name": "Canon RF 24-70mm",
+          "category": "LENS",
+          "dailyRate": 150000,
+          "deposit": 600000
+        },
+        "customerName": "New customer",
+        "startDate": "2027-01-01",
+        "endDate": "2027-01-02",
+        "rentalFee": 300000,
+        "deposit": 600000,
+        "status": "RESERVED",
+        "extensionCount": 0,
+        "extensionFee": 0,
+        "lateFee": 0,
+        "damageFee": 0,
+        "refundAmount": 0,
+        "extraCharge": 0,
+        "returnedDate": null
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "create invalid date",
+    "method": "POST",
+    "path": "/rentals",
+    "body": {
+      "deviceId": 4,
+      "customerName": "Invalid",
+      "startDate": "2027-02-30",
+      "endDate": "2027-03-01"
+    },
+    "status": 400,
+    "response": {
+      "error": "startDate is not a valid calendar date"
+    },
+    "passed": true
+  },
+  {
+    "name": "create exceeds 14 days",
+    "method": "POST",
+    "path": "/rentals",
+    "body": {
+      "deviceId": 4,
+      "customerName": "Invalid",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-15"
+    },
+    "status": 400,
+    "response": {
+      "error": "A rental lasts at most 14 days"
+    },
+    "passed": true
+  },
+  {
+    "name": "create missing device",
+    "method": "POST",
+    "path": "/rentals",
+    "body": {
+      "deviceId": 999999,
+      "customerName": "Invalid",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-02"
+    },
+    "status": 404,
+    "response": {
+      "error": "Device not found"
+    },
+    "passed": true
+  }
+]

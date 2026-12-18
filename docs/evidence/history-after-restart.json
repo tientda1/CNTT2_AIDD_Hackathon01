@@ -1,0 +1,45 @@
+{
+  "rental": {
+    "id": 1,
+    "device": {
+      "id": 1,
+      "name": "Canon EOS R6",
+      "category": "CAMERA",
+      "dailyRate": 300000,
+      "deposit": 1000000
+    },
+    "customerName": "Nguyen Minh Anh",
+    "startDate": "2026-12-21",
+    "endDate": "2026-12-30",
+    "rentalFee": 900000,
+    "deposit": 1000000,
+    "status": "PICKED_UP",
+    "extensionCount": 2,
+    "extensionFee": 2040000,
+    "lateFee": 0,
+    "damageFee": 0,
+    "refundAmount": 0,
+    "extraCharge": 0,
+    "returnedDate": null
+  },
+  "history": [
+    {
+      "id": 1,
+      "rentalId": 1,
+      "oldEndDate": "2026-12-23",
+      "newEndDate": "2026-12-26",
+      "addedDays": 3,
+      "fee": 900000,
+      "createdAt": "2026-12-21"
+    },
+    {
+      "id": 2,
+      "rentalId": 1,
+      "oldEndDate": "2026-12-26",
+      "newEndDate": "2026-12-30",
+      "addedDays": 4,
+      "fee": 1140000,
+      "createdAt": "2026-12-21"
+    }
+  ]
+}
