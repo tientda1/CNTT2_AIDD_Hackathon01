@@ -188,3 +188,85 @@ Phạm vi thay đổi: service/controller xử lý nghiệp vụ và lỗi API, 
 Phần Git/GitHub đã được bổ sung theo yêu cầu tiếp theo; xem mục 7 bên dưới. Họ tên người nộp chưa được cung cấp, cần tự điền.
 
 Đã khắc phục giới hạn môi trường: toàn bộ 70 ca HTTP được chạy lại trên MySQL 8.0.45 và đạt; thêm 21 ca kiểm tra cũng đạt (tổng 91 HTTP checks), gồm 4 cuộc đua tạo/nhận/gia hạn/trả và kiểm tra báo cáo độc lập bằng SQL. Phép thử nhầm database bị chặn trước khi sửa đơn. Bằng chứng: [api-run.txt](docs/evidence/api-run.txt), [audit-results.json](docs/evidence/audit-results.json), [audit-run.txt](docs/evidence/audit-run.txt), [database-guard.json](docs/evidence/database-guard.json), [UI MySQL 8](docs/evidence/ui-mysql8-history.yml). Lịch sử sau restart cũng đã kiểm lại trên MySQL 8. `npm ci` báo 2 cảnh báo bảo mật trong bộ phụ thuộc Vite 5 của starter (1 moderate, 1 critical); chưa nâng major ngoài phạm vi đề.
+
+## 7. Git và GitHub – bổ sung theo yêu cầu tiếp theo
+
+Repository: https://github.com/tientda1/CNTT2_AIDD_Hackathon01
+
+Commit đầu `8e3bfae` nhập 36 tệp giống từng byte với ZIP starter, loại `.env` chứa cấu hình riêng. Sau đó có các commit riêng cho quy ước/đặc tả/kế hoạch, backend, frontend và kiểm thử/bàn giao. Lịch sử được tạo sau triển khai theo yêu cầu bổ sung Git, không backdate; không thể coi đây là bằng chứng commit đã tồn tại trong quá trình triển khai trước đó.
+
+Snapshot Git thực tế tại commit `7376dba` trước commit bổ sung bằng chứng Git này:
+
+```text
+$ git log --oneline
+7376dba test: verify exam workflows on MySQL 8 and document runtime evidence
+2c04e7a feat: connect rental actions, history and return reports in React
+49cbcfb feat: implement rental workflows, settlement and persistent extension history
+7a9e913 docs: define project rules, rental specification and verification plan
+8e3bfae chore: import original exam 02 starter kit
+
+$ git diff --stat 8e3bfae HEAD
+ .gitattributes                                     |    4 +
+ .gitignore                                         |    8 +
+ AGENTS.md                                          |   12 +
+ README.md                                          |   48 +
+ docs/evidence/api-results.json                     | 1712 ++++++++++++++++++++
+ docs/evidence/api-run.txt                          |   71 +
+ docs/evidence/api-summary.md                       |   76 +
+ docs/evidence/audit-results.json                   |  599 +++++++
+ docs/evidence/audit-run.txt                        |    1 +
+ docs/evidence/backend-build.txt                    |   18 +
+ docs/evidence/browser-console.txt                  |    3 +
+ docs/evidence/database-guard.json                  |    5 +
+ docs/evidence/database.json                        |    1 +
+ docs/evidence/final-smoke.json                     |  620 +++++++
+ docs/evidence/frontend-build.txt                   |   13 +
+ docs/evidence/history-after-restart.json           |   45 +
+ docs/evidence/mysql-history.json                   |   16 +
+ docs/evidence/original-baseline.json               |    7 +
+ docs/evidence/ui-created.yml                       |   83 +
+ docs/evidence/ui-extended.yml                      |  193 +++
+ docs/evidence/ui-filter.yml                        |  134 ++
+ docs/evidence/ui-final.yml                         |  299 ++++
+ docs/evidence/ui-history-after-reload.yml          |  472 ++++++
+ docs/evidence/ui-mysql8-history.yml                |  479 ++++++
+ docs/evidence/ui-mysql8.yml                        |  428 +++++
+ docs/evidence/ui-picked-up.yml                     |  179 ++
+ docs/evidence/ui-reload.yml                        |  427 +++++
+ docs/evidence/ui-rental-result.json                |   36 +
+ docs/evidence/ui-return-report.yml                 |  193 +++
+ docs/exam-audit.md                                 |   53 +
+ docs/plan.md                                       |   11 +
+ docs/specification.md                              |   24 +
+ .../main/java/com/lenshub/config/CorsConfig.java   |    2 +-
+ .../com/lenshub/controller/RentalController.java   |   19 +-
+ .../com/lenshub/controller/ReportController.java   |   14 +
+ .../lenshub/exception/GlobalExceptionHandler.java  |    4 +
+ .../main/java/com/lenshub/model/ExtensionLog.java  |   37 +
+ .../com/lenshub/repository/DeviceRepository.java   |    8 +
+ .../lenshub/repository/ExtensionLogRepository.java |    7 +
+ .../com/lenshub/repository/RentalRepository.java   |    5 +
+ .../java/com/lenshub/service/RentalService.java    |  133 +-
+ lenshub-rental/database/extension_logs.sql         |   13 +
+ lenshub-rental/frontend/index.html                 |    1 +
+ lenshub-rental/frontend/public/favicon.svg         |    1 +
+ lenshub-rental/frontend/src/App.jsx                |  108 +-
+ lenshub-rental/frontend/src/api/rentalsApi.js      |   16 +-
+ lenshub-rental/frontend/src/styles.css             |    9 +
+ output/playwright/lenshub-history.png              |  Bin 0 -> 257955 bytes
+ output/playwright/lenshub-ready.png                |  Bin 0 -> 47770 bytes
+ scripts/prepare_verification.py                    |   32 +
+ scripts/start-local-mysql.ps1                      |   15 +
+ scripts/verify_api.py                              |  130 ++
+ scripts/verify_audit.py                            |   81 +
+ submission.md                                      |  202 ++-
+ 54 files changed, 7041 insertions(+), 66 deletions(-)
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+```
+
+Nhận xét phạm vi: chỉ thay đổi backend nghiệp vụ/CORS, frontend, thêm bảng lịch sử, tài liệu, script và bằng chứng. Không sửa init.sql hoặc sample-agent.diff; không có .env, backend/build, .gradle, frontend/node_modules hay dist trong bất kỳ commit nào. Đã quét 92 blob Git và không có mật khẩu cục bộ. Bằng chứng [git-state.txt](docs/evidence/git-state.txt), [git-safety.json](docs/evidence/git-safety.json), [đối chiếu toàn bộ đề](docs/exam-audit.md).
+
+Sau snapshot này chỉ có commit ghi lại chính các bằng chứng Git; trạng thái và đồng bộ GitHub được kiểm lại khi bàn giao.
