@@ -12,6 +12,7 @@ Implement exam sections 4.1–4.5, including documentation, runtime evidence, bu
 - Late days=max(0,TODAY-endDate). Late fee=round(min(lateDays,2)*rate*0.5+max(lateDays-2,0)*rate), capped at deposit. Refund=max(0,deposit-lateFee-damageFee), extra=max(0,lateFee+damageFee-deposit). Store fees, RETURNED and TODAY. Further pickup/extension returns 409.
 - GET /api/reports/returns?from=&to=: both required real dates, from<=to. Only RETURNED with returnedDate in inclusive range. Count returns, count returnedDate>endDate, late percent rounded to nearest integer (0 for empty), sum rentalFee+extensionFee+lateFee+damageFee using long totals.
 - Errors: {error}, 400 validation, 404 missing record, 409 invalid state/business rule. Bound money to stored INT fields rather than overflow.
+- Serialize writes using a pessimistic device lock, with READ_COMMITTED transactions so waiting requests read the latest rental state and bookings. Concurrent creation/pickup/extension/return must preserve overlap rules, counters and history.
 
 ## Early return decision
 Question: Does returning before endDate refund unused rental days?
