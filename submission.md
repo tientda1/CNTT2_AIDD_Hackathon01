@@ -18,7 +18,7 @@
 
 ## Môi trường và cách tái hiện bằng chứng
 
-Đã chạy ngày 2026-12-18, giữ nguyên TODAY=2026-12-21. Do không có mật khẩu MySQL cũ, tạo instance MySQL riêng chỉ lắng nghe localhost:3308 (MySQL 8.0.45), mật khẩu ngẫu nhiên trong `.env`; không sửa instance 3306. Script `scripts/start-local-mysql.ps1` dùng để bật lại instance này sau khi khởi động Windows.
+Đã chạy ngày 2026-12-18, giữ nguyên TODAY=2026-12-21. Do không có mật khẩu MySQL cũ, tạo instance MySQL riêng chỉ lắng nghe localhost:3308 (MySQL 8.0.45), mật khẩu ngẫu nhiên trong `.env`; không sửa instance 3306. Tiện ích bật MySQL riêng được giữ cục bộ ngoài repository, tại `%USERPROFILE%/.codex/lenshub-mysql8/start-local-mysql.ps1`; không thuộc các file nộp bài.
 
 1. Chạy `python scripts/prepare_verification.py`: tạo database mới từ init.sql gốc, bỏ lệnh DROP.
 2. Đặt DB_URL cho backend tới database mới (hướng dẫn trong README), chạy `./gradlew.bat bootRun` trong backend.
@@ -33,7 +33,7 @@ ALL 70 REAL HTTP CHECKS PASSED; MySQL history verified.
 
 Bộ thử bắt đầu từ 6 thiết bị/20 đơn gốc; sau đó tạo thêm fixture riêng (giá ngày 101đ để kiểm tra làm tròn và dữ liệu không viết cứng). Các kết quả dưới đây theo đúng thứ tự chạy; những đơn đã đổi trạng thái/ngày không được coi là dữ liệu gốc khi kiểm lại. Mỗi lần tái hiện phải tạo database kiểm thử mới. Backend hiện đã được chuyển về `lenshub_db` mới với 20 đơn gốc để dùng thử; database bằng chứng được giữ riêng.
 
-Đầu vào, HTTP status và toàn bộ JSON trả về thực tế nằm tại [api-results.json](docs/evidence/api-results.json); bảng tổng hợp tại [api-summary.md](docs/evidence/api-summary.md). Đây là HTTP tới Spring Boot và MySQL thật, không dùng mock.
+Đầu vào, HTTP status và toàn bộ JSON trả về thực tế nằm tại [api-results.json](docs/evidence/api-results.json); log chạy được gộp tại [verification-run.txt](docs/evidence/verification-run.txt). Đây là HTTP tới Spring Boot và MySQL thật, không dùng mock.
 
 ## 2. Bằng chứng mục 4.1 – Lọc và nhận máy
 
@@ -132,7 +132,7 @@ Lượt kiểm thử giao diện ban đầu trên MySQL 26.7 đã dùng Playwrig
 5. Báo cáo 2026-12-01..2026-12-21 sau toàn bộ kiểm thử: 13 đơn, 8 đơn trễ, 62%, doanh thu 12300253đ (có các fixture kiểm thử, khác báo cáo ban đầu 5 đơn/4280000đ).
 6. Đóng và mở lại trình duyệt, xem lại chi tiết #31: trạng thái, quyết toán và lịch sử vẫn còn. GET xác nhận thêm CORS cho 127.0.0.1 được chấp nhận.
 
-Bằng chứng: [tạo đơn](docs/evidence/ui-created.yml), [nhận máy](docs/evidence/ui-picked-up.yml), [gia hạn](docs/evidence/ui-extended.yml), [trả và báo cáo](docs/evidence/ui-return-report.yml), [lịch sử sau tải lại](docs/evidence/ui-history-after-reload.yml), [JSON đơn #31](docs/evidence/ui-rental-result.json), [ảnh giao diện](output/playwright/lenshub-history.png).
+Bằng chứng đã gộp tại [ui-evidence.md](docs/evidence/ui-evidence.md): trích kết quả tạo/nhận/gia hạn, JSON quyết toán, báo cáo và lịch sử sau tải lại. Các snapshot toàn trang và ảnh kiểm tra trùng lặp đã được lược bỏ.
 
 Khi kiểm tra trình duyệt đã phát hiện và sửa CORS chỉ cho phép localhost gây POST từ 127.0.0.1 trả 403, đồng thời bổ sung favicon để hết lỗi 404. Kiểm tra sau khi sửa, trong phiên trình duyệt mới:
 
@@ -187,7 +187,7 @@ Phạm vi thay đổi: service/controller xử lý nghiệp vụ và lỗi API, 
 
 Phần Git/GitHub đã được bổ sung theo yêu cầu tiếp theo; xem mục 7 bên dưới. Họ tên người nộp chưa được cung cấp, cần tự điền.
 
-Đã khắc phục giới hạn môi trường: toàn bộ 70 ca HTTP được chạy lại trên MySQL 8.0.45 và đạt; thêm 21 ca kiểm tra cũng đạt (tổng 91 HTTP checks), gồm 4 cuộc đua tạo/nhận/gia hạn/trả và kiểm tra báo cáo độc lập bằng SQL. Phép thử nhầm database bị chặn trước khi sửa đơn. Bằng chứng: [api-run.txt](docs/evidence/api-run.txt), [audit-results.json](docs/evidence/audit-results.json), [audit-run.txt](docs/evidence/audit-run.txt), [database-guard.json](docs/evidence/database-guard.json), [UI MySQL 8](docs/evidence/ui-mysql8-history.yml). Lịch sử sau restart cũng đã kiểm lại trên MySQL 8. `npm ci` báo 2 cảnh báo bảo mật trong bộ phụ thuộc Vite 5 của starter (1 moderate, 1 critical); chưa nâng major ngoài phạm vi đề.
+Đã khắc phục giới hạn môi trường: toàn bộ 70 ca HTTP được chạy lại trên MySQL 8.0.45 và đạt; thêm 21 ca kiểm tra cũng đạt (tổng 91 HTTP checks), gồm 4 cuộc đua tạo/nhận/gia hạn/trả và kiểm tra báo cáo độc lập bằng SQL. Phép thử nhầm database bị chặn trước khi sửa đơn. Bằng chứng: [verification-run.txt](docs/evidence/verification-run.txt), [audit-results.json](docs/evidence/audit-results.json), [database-guard.json](docs/evidence/database-guard.json), [UI MySQL 8](docs/evidence/ui-evidence.md). Lịch sử sau restart cũng đã kiểm lại trên MySQL 8. `npm ci` báo 2 cảnh báo bảo mật trong bộ phụ thuộc Vite 5 của starter (1 moderate, 1 critical); chưa nâng major ngoài phạm vi đề.
 
 ## 7. Git và GitHub – bổ sung theo yêu cầu tiếp theo
 
@@ -270,3 +270,9 @@ nothing to commit, working tree clean
 Nhận xét phạm vi: chỉ thay đổi backend nghiệp vụ/CORS, frontend, thêm bảng lịch sử, tài liệu, script và bằng chứng. Không sửa init.sql hoặc sample-agent.diff; không có .env, backend/build, .gradle, frontend/node_modules hay dist trong bất kỳ commit nào. Đã quét 92 blob Git và không có mật khẩu cục bộ. Bằng chứng [git-state.txt](docs/evidence/git-state.txt), [git-safety.json](docs/evidence/git-safety.json), [đối chiếu toàn bộ đề](docs/exam-audit.md).
 
 Sau snapshot này chỉ có commit ghi lại chính các bằng chứng Git; trạng thái và đồng bộ GitHub được kiểm lại khi bàn giao.
+
+## 8. Dọn bản nộp
+
+Đã bỏ ảnh kiểm tra, snapshot giao diện toàn trang, bảng tổng hợp trùng với các ca trong phiếu này và JSON smoke chứa lại toàn bộ dữ liệu mẫu. Bằng chứng UI được trích nguyên nội dung cần thiết vào `docs/evidence/ui-evidence.md`; hai log kiểm thử được gộp vào `verification-run.txt`. Các request/status/response của 70 ca chính và 21 ca bổ sung, SQL lịch sử, lịch sử sau restart, build và Git vẫn được giữ nguyên.
+
+Giữ ba script `prepare_verification.py`, `verify_api.py`, `verify_audit.py` để tái hiện kiểm thử. File `docs/evidence/database.json` do script tạo được giữ cục bộ và bỏ theo dõi Git; tiện ích bật MySQL riêng chuyển ra ngoài repository. Chỉ thay đổi cách lưu bằng chứng và tài liệu, không thay đổi mã nghiệp vụ hoặc kết quả kiểm thử đã ghi.

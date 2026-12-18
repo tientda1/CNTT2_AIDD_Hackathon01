@@ -6,3 +6,8 @@
 **/__pycache__/
 .playwright-cli/
 *.log
+
+# Generated local verification metadata and browser artifacts
+/docs/evidence/database.json
+/docs/evidence/ui-*.yml
+/output/playwright/

@@ -69,3 +69,4 @@ PASS create invalid date -> 400
 PASS create exceeds 14 days -> 400
 PASS create missing device -> 404
 ALL 70 REAL HTTP CHECKS PASSED; MySQL history verified.
+ALL 21 ADDITIONAL HTTP CHECKS PASSED on MySQL 8.0.45; 4 concurrent races and rollback checks passed.

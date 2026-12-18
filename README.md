@@ -14,7 +14,13 @@ Build: `./gradlew.bat test bootJar` trong backend; `npm run build` trong fronten
 
 ### Cấu hình hiện tại trên máy này
 
-Do quên mật khẩu MySQL cũ, đã tạo một instance MySQL 8.0.45 riêng ở `127.0.0.1:3308`, dữ liệu nằm trong `C:/Users/dun/.codex/lenshub-mysql8/data`. Instance chỉ lắng nghe localhost, có mật khẩu ngẫu nhiên được lưu trong `.env`. MySQL cũ trên cổng 3306 được giữ nguyên. Sau khi khởi động lại Windows, chạy `./scripts/start-local-mysql.ps1` từ thư mục gốc trước khi chạy backend. Đây là tiến trình riêng, không phải Windows service tự khởi động.
+Máy kiểm thử dùng MySQL 8.0.45 riêng ở `127.0.0.1:3308`, với mật khẩu lưu trong `.env`. Tiện ích bật instance này đã được giữ ngoài repository tại `%USERPROFILE%/.codex/lenshub-mysql8/start-local-mysql.ps1`. Sau khi khởi động lại Windows, có thể bật bằng PowerShell:
+
+```powershell
+& "$env:USERPROFILE/.codex/lenshub-mysql8/start-local-mysql.ps1"
+```
+
+Trên máy khác, dùng MySQL 8 của bạn và cấu hình `.env` tương ứng.
 
 Backend hiện chạy với `lenshub_db` chứa 6 thiết bị và 20 đơn gốc. Các phép thử đã thay đổi dữ liệu trong database kiểm thử riêng, không ảnh hưởng bộ mẫu đang hiển thị.
 
@@ -27,7 +33,7 @@ Backend hiện chạy với `lenshub_db` chứa 6 thiết bị và 20 đơn gố
 
 ## Kiểm thử với dữ liệu riêng
 
-Cần Python và `python -m pip install pymysql`. Từ thư mục gốc chạy `python scripts/prepare_verification.py`: script tạo database tên mới `lenshub_verify_<timestamp>` từ dữ liệu mẫu, bỏ hoàn toàn lệnh DROP và không sửa database chính. Cần quyền CREATE DATABASE.
+Cần Python và `python -m pip install pymysql`. Từ thư mục gốc chạy `python scripts/prepare_verification.py`: script tạo file tên database `docs/evidence/database.json` cục bộ (được bỏ qua bởi Git) và database tên mới `lenshub_verify_<timestamp>` từ dữ liệu mẫu, bỏ hoàn toàn lệnh DROP và không sửa database chính. Cần quyền CREATE DATABASE.
 
 Để backend dùng database kiểm thử, trong PowerShell ở `lenshub-rental/backend`:
 
@@ -45,4 +51,7 @@ Repository: https://github.com/tientda1/CNTT2_AIDD_Hackathon01.
 
 Đã bổ sung Git/GitHub theo yêu cầu tiếp theo. Commit đầu nhập nguyên bản ZIP starter (loại .env), sau đó tách tài liệu/backend/frontend/bằng chứng thành các commit riêng. Lịch sử được tạo sau khi triển khai, không backdate. Xem `docs/exam-audit.md` và phần Git trong `submission.md`. Họ tên người nộp cần tự điền.
 
-Bản MySQL 8 riêng dùng bộ ZIP chính thức: https://cdn.mysql.com/Downloads/MySQL-8.0/mysql-8.0.45-winx64.zip, giải nén tại `C:/Users/dun/.codex/tools/mysql8`. MySQL 26 cũ trên cổng 3307 được giữ nguyên, ứng dụng hiện dùng MySQL 8 trên cổng 3308.
+
+## Bằng chứng nộp bài
+
+Giữ toàn bộ request/response của 91 ca HTTP, log kiểm thử gộp, trích bằng chứng UI, lịch sử MySQL/restart, log build và bằng chứng Git trong `docs/evidence/`. Ảnh/snapshot toàn trang và các bản tổng hợp trùng lặp đã được bỏ; không cần chúng để chạy ứng dụng hoặc tái hiện kiểm thử.

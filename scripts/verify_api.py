@@ -116,15 +116,4 @@ with connection.cursor() as cursor:
     assert len(rows)==2 and rows[0][3]==900000 and rows[1][3]==1140000
     (ROOT/'docs/evidence/mysql-history.json').write_text(json.dumps(rows,default=str,indent=2),encoding='utf-8')
 connection.close()
-table=['# Actual HTTP results','',f'{len(records)} checks passed. Full requests and responses: api-results.json.','', '| Check | Request | HTTP | Result |','|---|---|---|---|']
-for r in records:
-    detail=r['response'].get('error')
-    if not detail:
-        data=r['response']
-        if 'fee' in data: detail='fee='+str(data['fee'])+', history='+str(len(data['history']))
-        elif 'rental' in data: detail=json.dumps({k:v for k,v in data['rental'].items() if k in ['id','status','lateFee','refundAmount','extraCharge']})
-        elif 'rentals' in data: detail='IDs '+str([v['id'] for v in data['rentals']])
-        else: detail=json.dumps(data)
-    table.append(f"| {r['name']} | `{r['method']} {r['path']}` | {r['status']} | {detail} |")
-(ROOT/'docs/evidence/api-summary.md').write_text('\n'.join(table)+'\n',encoding='utf-8')
 print(f'ALL {len(records)} REAL HTTP CHECKS PASSED; MySQL history verified.')

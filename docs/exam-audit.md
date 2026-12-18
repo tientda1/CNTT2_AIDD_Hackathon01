@@ -9,13 +9,13 @@ Ngày kiểm tra: 2026-12-18. Nguồn: PDF đề số 02 người dùng cung c�
 | Lọc ngày gồm hai đầu, kết hợp trạng thái | Đạt; ca inclusive end date, combined filters trong api-results.json. |
 | Ngày sai trả 400; loại CAMERA/LENS, loại sai 400 | Đạt; cả sai tháng, ngày không tồn tại, định dạng và loại sai được chạy thật. |
 | Nhận máy đúng RESERVED, trong kỳ thuê | Đạt; thành công, trước kỳ, sau kỳ, sai trạng thái, thiếu ID đều có kiểm. |
-| Ô chọn loại và nút nhận máy React | Đạt; Playwright và snapshot UI. |
+| Ô chọn loại và nút nhận máy React | Đạt; Playwright; trích bằng chứng trong evidence/ui-evidence.md. |
 | Gia hạn 1–7 ngày, ngày có thật/sau hạn cũ | Đạt; 1/2/3/4/5/7 ngày và các ca 0/âm/8 ngày, sai ngày, sai kiểu. |
 | Phí gia hạn: 3 ngày đầu 100%, các ngày sau 80% | Đạt; kiểm giá 300000 và giá lẻ 101 để xác minh làm tròn tổng. |
 | Trạng thái, quá hạn, tối đa 2 lần, thiếu ID | Đạt; 400/404/409 đúng; cả dữ liệu mẫu đã gia hạn 2 lần. |
 | Chặn trùng lịch bao gồm ngày cuối, bỏ qua CANCELLED | Đạt; #4 gia hạn tới ngày #5 bắt đầu bị 409; #6 đi qua kỳ của #12 CANCELLED được phép. |
 | Cập nhật đơn, phí lần này, lưu lịch sử MySQL, trả history | Đạt; kiểm HTTP, SQL trực tiếp và sau khởi động lại backend MySQL 8. |
-| Nút gia hạn/xem lịch sử; tải lại vẫn còn | Đạt; luồng UI đầy đủ và snapshot sau tải lại; smoke lịch sử trên MySQL 8. |
+| Nút gia hạn/xem lịch sử; tải lại vẫn còn | Đạt; luồng UI đầy đủ và trích kết quả sau tải lại và lịch sử trên MySQL 8 trong evidence/ui-evidence.md. |
 | Trả chỉ PICKED_UP, thiếu ID, phí hư hỏng hợp lệ | Đạt; bỏ trống mặc định 0; số âm/lẻ/chuỗi/null/boolean/quá INT bị 400. |
 | Phí trễ 1–2 ngày 50%, từ ngày 3 100%, trần cọc | Đạt; kiểm 1/2/3/5/6 ngày, ngày đúng hạn và giá ngày lẻ. |
 | Hoàn cọc, thu thêm, lưu ngày trả/phí/trạng thái | Đạt; cả hoàn cọc và phí hư hỏng vượt cọc; không thao tác lại sau RETURNED. |
@@ -51,3 +51,7 @@ Các nhóm 4.1–4.4 đạt trong phạm vi 91 ca HTTP, kiểm SQL và UI đã c
 - Bài được thực hiện qua Codex trong phiên này; không tạo bằng chứng giả rằng đã thao tác bằng Antigravity IDE.
 
 Chi tiết bằng chứng: [submission.md](../submission.md), [21 ca bổ sung](evidence/audit-results.json), [70 ca chính](evidence/api-results.json), [build frontend](evidence/frontend-build.txt), [build backend](evidence/backend-build.txt).
+
+## Bản nộp sau dọn dẹp
+
+Giữ phản hồi thô của 91 ca HTTP cùng script tái hiện; gộp log chạy và trích UI vào hai file `verification-run.txt`, `ui-evidence.md`. Giữ chứng cứ MySQL, restart, build và Git. Bỏ ảnh/snapshot toàn trang và các bản dữ liệu/tổng hợp trùng lặp. Không chạy lại hoặc sửa kết quả kiểm thử trong bước dọn dẹp.
