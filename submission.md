@@ -189,16 +189,18 @@ Phần Git/GitHub đã được bổ sung theo yêu cầu tiếp theo; xem mục
 
 Đã khắc phục giới hạn môi trường: toàn bộ 70 ca HTTP được chạy lại trên MySQL 8.0.45 và đạt; thêm 21 ca kiểm tra cũng đạt (tổng 91 HTTP checks), gồm 4 cuộc đua tạo/nhận/gia hạn/trả và kiểm tra báo cáo độc lập bằng SQL. Phép thử nhầm database bị chặn trước khi sửa đơn. Bằng chứng: [verification-run.txt](docs/evidence/verification-run.txt), [audit-results.json](docs/evidence/audit-results.json), [database-guard.json](docs/evidence/database-guard.json), [UI MySQL 8](docs/evidence/ui-evidence.md). Lịch sử sau restart cũng đã kiểm lại trên MySQL 8. `npm ci` báo 2 cảnh báo bảo mật trong bộ phụ thuộc Vite 5 của starter (1 moderate, 1 critical); chưa nâng major ngoài phạm vi đề.
 
-## 7. Git và GitHub – bổ sung theo yêu cầu tiếp theo
+## 7. Git và GitHub
 
 Repository: https://github.com/tientda1/CNTT2_AIDD_Hackathon01
 
-Commit đầu `8e3bfae` nhập 36 tệp giống từng byte với ZIP starter, loại `.env` chứa cấu hình riêng. Sau đó có các commit riêng cho quy ước/đặc tả/kế hoạch, backend, frontend và kiểm thử/bàn giao. Lịch sử được tạo sau triển khai theo yêu cầu bổ sung Git, không backdate; không thể coi đây là bằng chứng commit đã tồn tại trong quá trình triển khai trước đó.
+Commit đầu `8e3bfae` nhập 36 tệp giống từng byte với ZIP starter, loại `.env` chứa cấu hình riêng. Có các commit riêng cho tài liệu, backend, frontend, kiểm thử và dọn bản nộp. Lịch sử được tạo sau triển khai theo yêu cầu bổ sung Git, không backdate; không coi đây là bằng chứng commit đã tồn tại trước đó.
 
-Snapshot Git thực tế tại commit `7376dba` trước commit bổ sung bằng chứng Git này:
+Snapshot thực tế sau dọn dẹp tại `ad73ba2`, trước commit cập nhật bằng chứng và đẩy GitHub:
 
 ```text
 $ git log --oneline
+ad73ba2 chore: trim submission artifacts and consolidate required evidence
+0472b66 docs: record Git history, scope and secret-exclusion evidence
 7376dba test: verify exam workflows on MySQL 8 and document runtime evidence
 2c04e7a feat: connect rental actions, history and return reports in React
 49cbcfb feat: implement rental workflows, settlement and persistent extension history
@@ -207,35 +209,22 @@ $ git log --oneline
 
 $ git diff --stat 8e3bfae HEAD
  .gitattributes                                     |    4 +
- .gitignore                                         |    8 +
+ .gitignore                                         |   13 +
  AGENTS.md                                          |   12 +
- README.md                                          |   48 +
+ README.md                                          |   57 +
  docs/evidence/api-results.json                     | 1712 ++++++++++++++++++++
- docs/evidence/api-run.txt                          |   71 +
- docs/evidence/api-summary.md                       |   76 +
  docs/evidence/audit-results.json                   |  599 +++++++
- docs/evidence/audit-run.txt                        |    1 +
  docs/evidence/backend-build.txt                    |   18 +
- docs/evidence/browser-console.txt                  |    3 +
  docs/evidence/database-guard.json                  |    5 +
- docs/evidence/database.json                        |    1 +
- docs/evidence/final-smoke.json                     |  620 +++++++
  docs/evidence/frontend-build.txt                   |   13 +
+ docs/evidence/git-safety.json                      |    7 +
+ docs/evidence/git-state.txt                        |   67 +
  docs/evidence/history-after-restart.json           |   45 +
  docs/evidence/mysql-history.json                   |   16 +
  docs/evidence/original-baseline.json               |    7 +
- docs/evidence/ui-created.yml                       |   83 +
- docs/evidence/ui-extended.yml                      |  193 +++
- docs/evidence/ui-filter.yml                        |  134 ++
- docs/evidence/ui-final.yml                         |  299 ++++
- docs/evidence/ui-history-after-reload.yml          |  472 ++++++
- docs/evidence/ui-mysql8-history.yml                |  479 ++++++
- docs/evidence/ui-mysql8.yml                        |  428 +++++
- docs/evidence/ui-picked-up.yml                     |  179 ++
- docs/evidence/ui-reload.yml                        |  427 +++++
- docs/evidence/ui-rental-result.json                |   36 +
- docs/evidence/ui-return-report.yml                 |  193 +++
- docs/exam-audit.md                                 |   53 +
+ docs/evidence/ui-evidence.md                       |  146 ++
+ docs/evidence/verification-run.txt                 |   72 +
+ docs/exam-audit.md                                 |   57 +
  docs/plan.md                                       |   11 +
  docs/specification.md                              |   24 +
  .../main/java/com/lenshub/config/CorsConfig.java   |    2 +-
@@ -253,26 +242,28 @@ $ git diff --stat 8e3bfae HEAD
  lenshub-rental/frontend/src/App.jsx                |  108 +-
  lenshub-rental/frontend/src/api/rentalsApi.js      |   16 +-
  lenshub-rental/frontend/src/styles.css             |    9 +
- output/playwright/lenshub-history.png              |  Bin 0 -> 257955 bytes
- output/playwright/lenshub-ready.png                |  Bin 0 -> 47770 bytes
  scripts/prepare_verification.py                    |   32 +
- scripts/start-local-mysql.ps1                      |   15 +
- scripts/verify_api.py                              |  130 ++
+ scripts/verify_api.py                              |  119 ++
  scripts/verify_audit.py                            |   81 +
- submission.md                                      |  202 ++-
- 54 files changed, 7041 insertions(+), 66 deletions(-)
+ submission.md                                      |  278 +++-
+ 38 files changed, 3712 insertions(+), 60 deletions(-)
 
 $ git status
 On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
 nothing to commit, working tree clean
 ```
 
-Nhận xét phạm vi: chỉ thay đổi backend nghiệp vụ/CORS, frontend, thêm bảng lịch sử, tài liệu, script và bằng chứng. Không sửa init.sql hoặc sample-agent.diff; không có .env, backend/build, .gradle, frontend/node_modules hay dist trong bất kỳ commit nào. Đã quét 92 blob Git và không có mật khẩu cục bộ. Bằng chứng [git-state.txt](docs/evidence/git-state.txt), [git-safety.json](docs/evidence/git-safety.json), [đối chiếu toàn bộ đề](docs/exam-audit.md).
+Phạm vi sửa: backend nghiệp vụ/CORS, frontend, bảng lịch sử, tài liệu, script kiểm thử và bằng chứng cần thiết. Giữ nguyên init.sql và sample-agent.diff. Không có .env, build, .gradle, node_modules hoặc dist trong bất kỳ commit nào; đã quét 102 blob và không có mật khẩu cục bộ. [Git state](docs/evidence/git-state.txt), [kiểm tra bí mật](docs/evidence/git-safety.json), [đối chiếu đề](docs/exam-audit.md).
 
-Sau snapshot này chỉ có commit ghi lại chính các bằng chứng Git; trạng thái và đồng bộ GitHub được kiểm lại khi bàn giao.
+Commit sau snapshot này chỉ cập nhật phiếu và bằng chứng Git. Đồng bộ GitHub và trạng thái sạch được kiểm lại khi bàn giao. File cũ được xóa khỏi nhánh hiện tại bằng commit dọn dẹp; lịch sử trước đó được giữ nguyên.
 
 ## 8. Dọn bản nộp
 
 Đã bỏ ảnh kiểm tra, snapshot giao diện toàn trang, bảng tổng hợp trùng với các ca trong phiếu này và JSON smoke chứa lại toàn bộ dữ liệu mẫu. Bằng chứng UI được trích nguyên nội dung cần thiết vào `docs/evidence/ui-evidence.md`; hai log kiểm thử được gộp vào `verification-run.txt`. Các request/status/response của 70 ca chính và 21 ca bổ sung, SQL lịch sử, lịch sử sau restart, build và Git vẫn được giữ nguyên.
 
 Giữ ba script `prepare_verification.py`, `verify_api.py`, `verify_audit.py` để tái hiện kiểm thử. File `docs/evidence/database.json` do script tạo được giữ cục bộ và bỏ theo dõi Git; tiện ích bật MySQL riêng chuyển ra ngoài repository. Chỉ thay đổi cách lưu bằng chứng và tài liệu, không thay đổi mã nghiệp vụ hoặc kết quả kiểm thử đã ghi.
+
+Sau dọn dẹp, số tệp được Git theo dõi giảm từ 81 xuống 63. Đã kiểm tra liên kết tài liệu, cú pháp Python và xác nhận phản hồi 91 ca HTTP, lịch sử cùng log build không thay đổi so với trước dọn dẹp; không báo cáo đây là một lượt chạy kiểm thử mới.

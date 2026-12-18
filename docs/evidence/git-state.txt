@@ -1,4 +1,6 @@
 $ git log --oneline
+ad73ba2 chore: trim submission artifacts and consolidate required evidence
+0472b66 docs: record Git history, scope and secret-exclusion evidence
 7376dba test: verify exam workflows on MySQL 8 and document runtime evidence
 2c04e7a feat: connect rental actions, history and return reports in React
 49cbcfb feat: implement rental workflows, settlement and persistent extension history
@@ -7,35 +9,22 @@ $ git log --oneline
 
 $ git diff --stat 8e3bfae HEAD
  .gitattributes                                     |    4 +
- .gitignore                                         |    8 +
+ .gitignore                                         |   13 +
  AGENTS.md                                          |   12 +
- README.md                                          |   48 +
+ README.md                                          |   57 +
  docs/evidence/api-results.json                     | 1712 ++++++++++++++++++++
- docs/evidence/api-run.txt                          |   71 +
- docs/evidence/api-summary.md                       |   76 +
  docs/evidence/audit-results.json                   |  599 +++++++
- docs/evidence/audit-run.txt                        |    1 +
  docs/evidence/backend-build.txt                    |   18 +
- docs/evidence/browser-console.txt                  |    3 +
  docs/evidence/database-guard.json                  |    5 +
- docs/evidence/database.json                        |    1 +
- docs/evidence/final-smoke.json                     |  620 +++++++
  docs/evidence/frontend-build.txt                   |   13 +
+ docs/evidence/git-safety.json                      |    7 +
+ docs/evidence/git-state.txt                        |   67 +
  docs/evidence/history-after-restart.json           |   45 +
  docs/evidence/mysql-history.json                   |   16 +
  docs/evidence/original-baseline.json               |    7 +
- docs/evidence/ui-created.yml                       |   83 +
- docs/evidence/ui-extended.yml                      |  193 +++
- docs/evidence/ui-filter.yml                        |  134 ++
- docs/evidence/ui-final.yml                         |  299 ++++
- docs/evidence/ui-history-after-reload.yml          |  472 ++++++
- docs/evidence/ui-mysql8-history.yml                |  479 ++++++
- docs/evidence/ui-mysql8.yml                        |  428 +++++
- docs/evidence/ui-picked-up.yml                     |  179 ++
- docs/evidence/ui-reload.yml                        |  427 +++++
- docs/evidence/ui-rental-result.json                |   36 +
- docs/evidence/ui-return-report.yml                 |  193 +++
- docs/exam-audit.md                                 |   53 +
+ docs/evidence/ui-evidence.md                       |  146 ++
+ docs/evidence/verification-run.txt                 |   72 +
+ docs/exam-audit.md                                 |   57 +
  docs/plan.md                                       |   11 +
  docs/specification.md                              |   24 +
  .../main/java/com/lenshub/config/CorsConfig.java   |    2 +-
@@ -53,15 +42,15 @@ $ git diff --stat 8e3bfae HEAD
  lenshub-rental/frontend/src/App.jsx                |  108 +-
  lenshub-rental/frontend/src/api/rentalsApi.js      |   16 +-
  lenshub-rental/frontend/src/styles.css             |    9 +
- output/playwright/lenshub-history.png              |  Bin 0 -> 257955 bytes
- output/playwright/lenshub-ready.png                |  Bin 0 -> 47770 bytes
  scripts/prepare_verification.py                    |   32 +
- scripts/start-local-mysql.ps1                      |   15 +
- scripts/verify_api.py                              |  130 ++
+ scripts/verify_api.py                              |  119 ++
  scripts/verify_audit.py                            |   81 +
- submission.md                                      |  202 ++-
- 54 files changed, 7041 insertions(+), 66 deletions(-)
+ submission.md                                      |  278 +++-
+ 38 files changed, 3712 insertions(+), 60 deletions(-)
 
 $ git status
 On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
 nothing to commit, working tree clean
